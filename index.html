@@ -4,283 +4,299 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>工作經驗筆記站</title>
-  <link rel="stylesheet" href="index.css">           <!-- 新版共用樣式 -->
-  <script defer src="index.js"></script>              <!-- 新版共用腳本：搜尋/展開/複製/放大/回頂端 -->
+  <link rel="stylesheet" href="index.css">           <!-- 共用樣式（大改版 v2：固定頂欄 + 分類晶片 + 等高卡片） -->
+  <script defer src="index.js"></script>              <!-- 共用腳本：搜尋/展開/複製/放大/回頂端 -->
 </head>
 <body>
-  <!-- ===== Hero：標題與一句話定位 ===== -->
+  <!-- ===== 固定頂欄：站名 + 隨打即篩搜尋框（id=searchBox 供 index.js 使用） ===== -->
+  <div class="bar">
+    <a class="brand" href="index.html">⚙️ 工作經驗筆記站</a>
+    <div class="sb"><input id="searchBox" type="search" placeholder="🔍 搜尋筆記標題或關鍵字…" autocomplete="off"></div>
+  </div>
+
+  <!-- ===== Hero：標題 + 一句話定位 + 統計數字 ===== -->
   <header class="hero">
     <h1 class="title">⚙️ 工作經驗筆記站</h1>
-    <p class="subtitle">C#／.NET、Visual Studio、Aerotech 雷射運動控制與工程知識的個人工作筆記。共 46 篇，點卡片開新分頁閱讀。</p>
+    <p class="subtitle">C#／.NET、Visual Studio、Aerotech 雷射運動控制與工程知識的個人工作筆記。點卡片開新分頁閱讀。</p>
+    <div class="stats">
+      <div class="stat"><b>46</b>篇筆記</div>
+      <div class="stat"><b>5</b>大分類</div>
+      <div class="stat"><b>44</b>張圖解</div>
+    </div>
   </header>
 
-  <!-- ===== 搜尋框（即時過濾卡片；由 index.js 處理） ===== -->
-  <div class="search-wrap">
-    <input id="searchBox" class="search-box" type="search" placeholder="🔍 搜尋筆記標題或關鍵字…" autocomplete="off">
-  </div>
-  <div id="searchEmpty" class="search-empty">找不到符合的筆記 😿 換個關鍵字試試。</div>
+  <!-- ===== 分類快速跳轉晶片（點擊跳至對應分類） ===== -->
+  <nav class="chips">
+        <a class="chip" href="#csharp" style="--c:#35e07a"><span>🧠</span>C# / .NET 觀念<b>22</b></a>
+        <a class="chip" href="#vs" style="--c:#5aa9ff"><span>🛠️</span>Visual Studio 操作<b>5</b></a>
+        <a class="chip" href="#tool" style="--c:#e0b84a"><span>🧰</span>工具 / 環境<b>5</b></a>
+        <a class="chip" href="#laser" style="--c:#ff7a7a"><span>⚡</span>雷射 / 運動控制<b>10</b></a>
+        <a class="chip" href="#eng" style="--c:#c08bff"><span>📘</span>工程知識<b>4</b></a>
+  </nav>
 
   <main class="page">
+    <!-- 搜尋無結果時顯示（index.js 控制） -->
+    <div id="searchEmpty" class="search-empty">找不到符合的筆記 😿 換個關鍵字試試。</div>
     <!-- 分類：🧠 C# / .NET 觀念 -->
-    <div data-cat-block>
-      <h2 class="cat-title">🧠 C# / .NET 觀念</h2>
-      <div class="card-grid">
-        <a class="note-card green" href="VS_note.html" target="_blank" data-search="VS 筆記 Visual Studio 小技巧與回傳型別 visual studio vs 快捷鍵 回傳型別">
-          <div class="nc-title">🧰 VS 筆記</div>
-          <div class="nc-desc">Visual Studio 小技巧與回傳型別</div>
-          <div class="nc-tag">C# 觀念</div>
+    <section class="catsec" id="csharp" data-cat-block style="--c:#35e07a">
+      <h2 class="cat"><span class="cat-ic">🧠</span>C# / .NET 觀念<span class="cat-n">22 篇</span></h2>
+      <div class="grid">
+        <a class="card" href="VS_note.html" target="_blank" data-search="VS 筆記 Visual Studio 小技巧與回傳型別 visual studio vs 快捷鍵 回傳型別" style="--c:#35e07a">
+          <span class="ic">🧰</span>
+          <span class="tx"><b class="nm">VS 筆記</b><span class="de">Visual Studio 小技巧與回傳型別</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="Delegate_note.html" target="_blank" data-search="委派 Delegate 跨執行緒安全更新 UI 委派 delegate invoke 執行緒">
-          <div class="nc-title">🧩 委派 Delegate</div>
-          <div class="nc-desc">跨執行緒安全更新 UI</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Delegate_note.html" target="_blank" data-search="委派 Delegate 跨執行緒安全更新 UI 委派 delegate invoke 執行緒" style="--c:#35e07a">
+          <span class="ic">🧩</span>
+          <span class="tx"><b class="nm">委派 Delegate</b><span class="de">跨執行緒安全更新 UI</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="Enum_note.html" target="_blank" data-search="枚舉 Enum 具名常數、避免魔法數字 枚舉 enum 常數 switch">
-          <div class="nc-title">🔢 枚舉 Enum</div>
-          <div class="nc-desc">具名常數、避免魔法數字</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Enum_note.html" target="_blank" data-search="枚舉 Enum 具名常數、避免魔法數字 枚舉 enum 常數 switch" style="--c:#35e07a">
+          <span class="ic">🔢</span>
+          <span class="tx"><b class="nm">枚舉 Enum</b><span class="de">具名常數、避免魔法數字</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="Constructor_note.html" target="_blank" data-search="建構子 Constructor new 時初始化物件 建構子 constructor 初始化">
-          <div class="nc-title">🏗️ 建構子 Constructor</div>
-          <div class="nc-desc">new 時初始化物件</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Constructor_note.html" target="_blank" data-search="建構子 Constructor new 時初始化物件 建構子 constructor 初始化" style="--c:#35e07a">
+          <span class="ic">🏗️</span>
+          <span class="tx"><b class="nm">建構子 Constructor</b><span class="de">new 時初始化物件</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="Destructor_note.html" target="_blank" data-search="解構子 Destructor GC 清理非托管資源 解構子 destructor gc 資源">
-          <div class="nc-title">🧹 解構子 Destructor</div>
-          <div class="nc-desc">GC 清理非托管資源</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Destructor_note.html" target="_blank" data-search="解構子 Destructor GC 清理非托管資源 解構子 destructor gc 資源" style="--c:#35e07a">
+          <span class="ic">🧹</span>
+          <span class="tx"><b class="nm">解構子 Destructor</b><span class="de">GC 清理非托管資源</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="Keywords_note.html" target="_blank" data-search="C# 關鍵字 六類關鍵字對照 關鍵字 keyword static readonly">
-          <div class="nc-title">🔑 C# 關鍵字</div>
-          <div class="nc-desc">六類關鍵字對照</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Keywords_note.html" target="_blank" data-search="C# 關鍵字 六類關鍵字對照 關鍵字 keyword static readonly" style="--c:#35e07a">
+          <span class="ic">🔑</span>
+          <span class="tx"><b class="nm">C# 關鍵字</b><span class="de">六類關鍵字對照</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="StaticDynamic_note.html" target="_blank" data-search="靜態與動態 編譯期 vs 執行期 靜態 動態 static dynamic">
-          <div class="nc-title">⚖️ 靜態與動態</div>
-          <div class="nc-desc">編譯期 vs 執行期</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="StaticDynamic_note.html" target="_blank" data-search="靜態與動態 編譯期 vs 執行期 靜態 動態 static dynamic" style="--c:#35e07a">
+          <span class="ic">⚖️</span>
+          <span class="tx"><b class="nm">靜態與動態</b><span class="de">編譯期 vs 執行期</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="SyncAsync_note.html" target="_blank" data-search="同步與非同步 async / await 阻塞比較 同步 非同步 async await">
-          <div class="nc-title">⏱️ 同步與非同步</div>
-          <div class="nc-desc">async / await 阻塞比較</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="SyncAsync_note.html" target="_blank" data-search="同步與非同步 async / await 阻塞比較 同步 非同步 async await" style="--c:#35e07a">
+          <span class="ic">⏱️</span>
+          <span class="tx"><b class="nm">同步與非同步</b><span class="de">async / await 阻塞比較</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="BackgroundWorker_note.html" target="_blank" data-search="背景作業 背景執行緒與進度回報 背景 backgroundworker 執行緒 進度">
-          <div class="nc-title">🧵 背景作業</div>
-          <div class="nc-desc">背景執行緒與進度回報</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="BackgroundWorker_note.html" target="_blank" data-search="背景作業 背景執行緒與進度回報 背景 backgroundworker 執行緒 進度" style="--c:#35e07a">
+          <span class="ic">🧵</span>
+          <span class="tx"><b class="nm">背景作業</b><span class="de">背景執行緒與進度回報</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="Queue_note.html" target="_blank" data-search="隊列 Queue 先進先出 FIFO 隊列 queue fifo enqueue">
-          <div class="nc-title">📬 隊列 Queue</div>
-          <div class="nc-desc">先進先出 FIFO</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Queue_note.html" target="_blank" data-search="隊列 Queue 先進先出 FIFO 隊列 queue fifo enqueue" style="--c:#35e07a">
+          <span class="ic">📬</span>
+          <span class="tx"><b class="nm">隊列 Queue</b><span class="de">先進先出 FIFO</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="DynamicLink_note.html" target="_blank" data-search="動態連結 DLL / 動態載入 / DllImport 動態連結 dll dllimport">
-          <div class="nc-title">🔗 動態連結</div>
-          <div class="nc-desc">DLL / 動態載入 / DllImport</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="DynamicLink_note.html" target="_blank" data-search="動態連結 DLL / 動態載入 / DllImport 動態連結 dll dllimport" style="--c:#35e07a">
+          <span class="ic">🔗</span>
+          <span class="tx"><b class="nm">動態連結</b><span class="de">DLL / 動態載入 / DllImport</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="Registration_note.html" target="_blank" data-search="註冊（事件/委派） 訂閱-通知機制 註冊 事件 event += 訂閱">
-          <div class="nc-title">📝 註冊（事件/委派）</div>
-          <div class="nc-desc">訂閱-通知機制</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Registration_note.html" target="_blank" data-search="註冊（事件/委派） 訂閱-通知機制 註冊 事件 event += 訂閱" style="--c:#35e07a">
+          <span class="ic">📝</span>
+          <span class="tx"><b class="nm">註冊（事件/委派）</b><span class="de">訂閱-通知機制</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="Concepts_note.html" target="_blank" data-search="綜合觀念 機台/原點/座標觀念 觀念 原點 jog 絕對 增量">
-          <div class="nc-title">💡 綜合觀念</div>
-          <div class="nc-desc">機台/原點/座標觀念</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Concepts_note.html" target="_blank" data-search="綜合觀念 機台/原點/座標觀念 觀念 原點 jog 絕對 增量" style="--c:#35e07a">
+          <span class="ic">💡</span>
+          <span class="tx"><b class="nm">綜合觀念</b><span class="de">機台/原點/座標觀念</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="PrivatePublicMethod_note.html" target="_blank" data-search="私有與共用方法 存取範圍 private public private public 方法 存取">
-          <div class="nc-title">🔐 私有與共用方法</div>
-          <div class="nc-desc">存取範圍 private public</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="PrivatePublicMethod_note.html" target="_blank" data-search="私有與共用方法 存取範圍 private public private public 方法 存取" style="--c:#35e07a">
+          <span class="ic">🔐</span>
+          <span class="tx"><b class="nm">私有與共用方法</b><span class="de">存取範圍 private public</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card blue" href="GUI_note.html" target="_blank" data-search="GUI / WinForms GUI 事件方法 gui winforms 事件 按鈕">
-          <div class="nc-title">🖼️ GUI / WinForms</div>
-          <div class="nc-desc">GUI 事件方法</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="GUI_note.html" target="_blank" data-search="GUI / WinForms GUI 事件方法 gui winforms 事件 按鈕" style="--c:#5aa9ff">
+          <span class="ic">🖼️</span>
+          <span class="tx"><b class="nm">GUI / WinForms</b><span class="de">GUI 事件方法</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="XmlDocComment_note.html" target="_blank" data-search="C# XML 文件註解 IntelliSense 標籤 xml 註解 summary param intellisense">
-          <div class="nc-title">📄 C# XML 文件註解</div>
-          <div class="nc-desc">IntelliSense 標籤</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="XmlDocComment_note.html" target="_blank" data-search="C# XML 文件註解 IntelliSense 標籤 xml 註解 summary param intellisense" style="--c:#35e07a">
+          <span class="ic">📄</span>
+          <span class="tx"><b class="nm">C# XML 文件註解</b><span class="de">IntelliSense 標籤</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="HashCode_note.html" target="_blank" data-search="HashCode Note 雜湊碼 hashcode 雜湊">
-          <div class="nc-title">🧮 HashCode Note</div>
-          <div class="nc-desc">雜湊碼</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="HashCode_note.html" target="_blank" data-search="HashCode Note 雜湊碼 hashcode 雜湊" style="--c:#35e07a">
+          <span class="ic">🧮</span>
+          <span class="tx"><b class="nm">HashCode Note</b><span class="de">雜湊碼</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card blue" href="Windows_API_note.html" target="_blank" data-search="Windows API P/Invoke 呼叫系統 windows api pinvoke user32">
-          <div class="nc-title">🪟 Windows API</div>
-          <div class="nc-desc">P/Invoke 呼叫系統</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Windows_API_note.html" target="_blank" data-search="Windows API P/Invoke 呼叫系統 windows api pinvoke user32" style="--c:#5aa9ff">
+          <span class="ic">🪟</span>
+          <span class="tx"><b class="nm">Windows API</b><span class="de">P/Invoke 呼叫系統</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="Read_Library.html" target="_blank" data-search="Read Library 讀取函式庫 library 函式庫 讀取">
-          <div class="nc-title">📚 Read Library</div>
-          <div class="nc-desc">讀取函式庫</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="Read_Library.html" target="_blank" data-search="Read Library 讀取函式庫 library 函式庫 讀取" style="--c:#35e07a">
+          <span class="ic">📚</span>
+          <span class="tx"><b class="nm">Read Library</b><span class="de">讀取函式庫</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="SDK_and_API.html" target="_blank" data-search="API 與 SDK 實務功能差異 sdk api 差異">
-          <div class="nc-title">🧷 API 與 SDK</div>
-          <div class="nc-desc">實務功能差異</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="SDK_and_API.html" target="_blank" data-search="API 與 SDK 實務功能差異 sdk api 差異" style="--c:#35e07a">
+          <span class="ic">🧷</span>
+          <span class="tx"><b class="nm">API 與 SDK</b><span class="de">實務功能差異</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="API_URL_vs_TCP.html" target="_blank" data-search="通訊方式比較 API URL vs TCP api url tcp 通訊">
-          <div class="nc-title">🔀 通訊方式比較</div>
-          <div class="nc-desc">API URL vs TCP</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="API_URL_vs_TCP.html" target="_blank" data-search="通訊方式比較 API URL vs TCP api url tcp 通訊" style="--c:#35e07a">
+          <span class="ic">🔀</span>
+          <span class="tx"><b class="nm">通訊方式比較</b><span class="de">API URL vs TCP</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
-        <a class="note-card green" href="INI_note.html" target="_blank" data-search="INI Note 設定檔讀寫 ini 設定檔">
-          <div class="nc-title">🗂️ INI Note</div>
-          <div class="nc-desc">設定檔讀寫</div>
-          <div class="nc-tag">C# 觀念</div>
+        <a class="card" href="INI_note.html" target="_blank" data-search="INI Note 設定檔讀寫 ini 設定檔" style="--c:#35e07a">
+          <span class="ic">🗂️</span>
+          <span class="tx"><b class="nm">INI Note</b><span class="de">設定檔讀寫</span></span>
+          <span class="tg">C# 觀念</span>
         </a>
       </div>
-    </div>
+    </section>
     <!-- 分類：🛠️ Visual Studio 操作 -->
-    <div data-cat-block>
-      <h2 class="cat-title">🛠️ Visual Studio 操作</h2>
-      <div class="card-grid">
-        <a class="note-card blue" href="CreateDLL_note.html" target="_blank" data-search="建立 DLL 類別庫模組 dll 類別庫 建置">
-          <div class="nc-title">🏗️ 建立 DLL</div>
-          <div class="nc-desc">類別庫模組</div>
-          <div class="nc-tag">VS 操作</div>
+    <section class="catsec" id="vs" data-cat-block style="--c:#5aa9ff">
+      <h2 class="cat"><span class="cat-ic">🛠️</span>Visual Studio 操作<span class="cat-n">5 篇</span></h2>
+      <div class="grid">
+        <a class="card" href="CreateDLL_note.html" target="_blank" data-search="建立 DLL 類別庫模組 dll 類別庫 建置" style="--c:#5aa9ff">
+          <span class="ic">🏗️</span>
+          <span class="tx"><b class="nm">建立 DLL</b><span class="de">類別庫模組</span></span>
+          <span class="tg">VS 操作</span>
         </a>
-        <a class="note-card blue" href="CrossProjectForm_note.html" target="_blank" data-search="不同專案 Form 呼叫 跨專案叫 Form form 跨專案 呼叫">
-          <div class="nc-title">🪟 不同專案 Form 呼叫</div>
-          <div class="nc-desc">跨專案叫 Form</div>
-          <div class="nc-tag">VS 操作</div>
+        <a class="card" href="CrossProjectForm_note.html" target="_blank" data-search="不同專案 Form 呼叫 跨專案叫 Form form 跨專案 呼叫" style="--c:#5aa9ff">
+          <span class="ic">🪟</span>
+          <span class="tx"><b class="nm">不同專案 Form 呼叫</b><span class="de">跨專案叫 Form</span></span>
+          <span class="tg">VS 操作</span>
         </a>
-        <a class="note-card blue" href="PartialClass_note.html" target="_blank" data-search="拆多個 CS 檔 partial class 分檔 partial class dependentupon">
-          <div class="nc-title">🧩 拆多個 CS 檔</div>
-          <div class="nc-desc">partial class 分檔</div>
-          <div class="nc-tag">VS 操作</div>
+        <a class="card" href="PartialClass_note.html" target="_blank" data-search="拆多個 CS 檔 partial class 分檔 partial class dependentupon" style="--c:#5aa9ff">
+          <span class="ic">🧩</span>
+          <span class="tx"><b class="nm">拆多個 CS 檔</b><span class="de">partial class 分檔</span></span>
+          <span class="tg">VS 操作</span>
         </a>
-        <a class="note-card blue" href="RenameSolution_note.html" target="_blank" data-search="方案/專案改名 完整改名流程 改名 rename 方案 專案">
-          <div class="nc-title">✏️ 方案/專案改名</div>
-          <div class="nc-desc">完整改名流程</div>
-          <div class="nc-tag">VS 操作</div>
+        <a class="card" href="RenameSolution_note.html" target="_blank" data-search="方案/專案改名 完整改名流程 改名 rename 方案 專案" style="--c:#5aa9ff">
+          <span class="ic">✏️</span>
+          <span class="tx"><b class="nm">方案/專案改名</b><span class="de">完整改名流程</span></span>
+          <span class="tg">VS 操作</span>
         </a>
-        <a class="note-card blue" href="MiscNotes_note.html" target="_blank" data-search="VS 雜記 類別/型別名稱 雜記 類別 型別">
-          <div class="nc-title">🗒️ VS 雜記</div>
-          <div class="nc-desc">類別/型別名稱</div>
-          <div class="nc-tag">VS 操作</div>
+        <a class="card" href="MiscNotes_note.html" target="_blank" data-search="VS 雜記 類別/型別名稱 雜記 類別 型別" style="--c:#5aa9ff">
+          <span class="ic">🗒️</span>
+          <span class="tx"><b class="nm">VS 雜記</b><span class="de">類別/型別名稱</span></span>
+          <span class="tg">VS 操作</span>
         </a>
       </div>
-    </div>
+    </section>
     <!-- 分類：🧰 工具 / 環境 -->
-    <div data-cat-block>
-      <h2 class="cat-title">🧰 工具 / 環境</h2>
-      <div class="card-grid">
-        <a class="note-card red" href="ModifySOP_note.html" target="_blank" data-search="修改 SOP 產線程式修改流程 sop 修改 流程 備份">
-          <div class="nc-title">🛠️ 修改 SOP</div>
-          <div class="nc-desc">產線程式修改流程</div>
-          <div class="nc-tag">工具</div>
+    <section class="catsec" id="tool" data-cat-block style="--c:#e0b84a">
+      <h2 class="cat"><span class="cat-ic">🧰</span>工具 / 環境<span class="cat-n">5 篇</span></h2>
+      <div class="grid">
+        <a class="card" href="ModifySOP_note.html" target="_blank" data-search="修改 SOP 產線程式修改流程 sop 修改 流程 備份" style="--c:#ff7a7a">
+          <span class="ic">🛠️</span>
+          <span class="tx"><b class="nm">修改 SOP</b><span class="de">產線程式修改流程</span></span>
+          <span class="tg">工具</span>
         </a>
-        <a class="note-card red" href="CRC16_note.html" target="_blank" data-search="CRC16 校驗 手算示範 crc16 校驗 ccitt">
-          <div class="nc-title">🧮 CRC16 校驗</div>
-          <div class="nc-desc">手算示範</div>
-          <div class="nc-tag">工具</div>
+        <a class="card" href="CRC16_note.html" target="_blank" data-search="CRC16 校驗 手算示範 crc16 校驗 ccitt" style="--c:#ff7a7a">
+          <span class="ic">🧮</span>
+          <span class="tx"><b class="nm">CRC16 校驗</b><span class="de">手算示範</span></span>
+          <span class="tg">工具</span>
         </a>
-        <a class="note-card gold" href="SublimeText_note.html" target="_blank" data-search="Sublime Text 中文化設定 sublime text 中文化">
-          <div class="nc-title">📝 Sublime Text</div>
-          <div class="nc-desc">中文化設定</div>
-          <div class="nc-tag">工具</div>
+        <a class="card" href="SublimeText_note.html" target="_blank" data-search="Sublime Text 中文化設定 sublime text 中文化" style="--c:#e0b84a">
+          <span class="ic">📝</span>
+          <span class="tx"><b class="nm">Sublime Text</b><span class="de">中文化設定</span></span>
+          <span class="tg">工具</span>
         </a>
-        <a class="note-card gold" href="NuGet_Install_note.html" target="_blank" data-search="NuGet 安裝 套件管理員 nuget 套件 安裝">
-          <div class="nc-title">📦 NuGet 安裝</div>
-          <div class="nc-desc">套件管理員</div>
-          <div class="nc-tag">工具</div>
+        <a class="card" href="NuGet_Install_note.html" target="_blank" data-search="NuGet 安裝 套件管理員 nuget 套件 安裝" style="--c:#e0b84a">
+          <span class="ic">📦</span>
+          <span class="tx"><b class="nm">NuGet 安裝</b><span class="de">套件管理員</span></span>
+          <span class="tg">工具</span>
         </a>
-        <a class="note-card red" href="Python_Install_pip.html" target="_blank" data-search="Python 安裝 pip pip 安裝 python pip 安裝">
-          <div class="nc-title">🐍 Python 安裝 pip</div>
-          <div class="nc-desc">pip 安裝</div>
-          <div class="nc-tag">工具</div>
+        <a class="card" href="Python_Install_pip.html" target="_blank" data-search="Python 安裝 pip pip 安裝 python pip 安裝" style="--c:#ff7a7a">
+          <span class="ic">🐍</span>
+          <span class="tx"><b class="nm">Python 安裝 pip</b><span class="de">pip 安裝</span></span>
+          <span class="tg">工具</span>
         </a>
       </div>
-    </div>
+    </section>
     <!-- 分類：⚡ 雷射 / 運動控制 -->
-    <div data-cat-block>
-      <h2 class="cat-title">⚡ 雷射 / 運動控制</h2>
-      <div class="card-grid">
-        <a class="note-card red" href="Laser_Processing.html" target="_blank" data-search="雷射加工 加工概述 雷射 加工 laser">
-          <div class="nc-title">🔥 雷射加工</div>
-          <div class="nc-desc">加工概述</div>
-          <div class="nc-tag">雷射/運控</div>
+    <section class="catsec" id="laser" data-cat-block style="--c:#ff7a7a">
+      <h2 class="cat"><span class="cat-ic">⚡</span>雷射 / 運動控制<span class="cat-n">10 篇</span></h2>
+      <div class="grid">
+        <a class="card" href="Laser_Processing.html" target="_blank" data-search="雷射加工 加工概述 雷射 加工 laser" style="--c:#ff7a7a">
+          <span class="ic">🔥</span>
+          <span class="tx"><b class="nm">雷射加工</b><span class="de">加工概述</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
-        <a class="note-card green" href="Laser_Trigger_Tutorial.html" target="_blank" data-search="雷射 PSO 觸發同步 觸發同步問題 雷射 pso 觸發 同步">
-          <div class="nc-title">🎯 雷射 PSO 觸發同步</div>
-          <div class="nc-desc">觸發同步問題</div>
-          <div class="nc-tag">雷射/運控</div>
+        <a class="card" href="Laser_Trigger_Tutorial.html" target="_blank" data-search="雷射 PSO 觸發同步 觸發同步問題 雷射 pso 觸發 同步" style="--c:#35e07a">
+          <span class="ic">🎯</span>
+          <span class="tx"><b class="nm">雷射 PSO 觸發同步</b><span class="de">觸發同步問題</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
-        <a class="note-card red" href="PSO_note.html" target="_blank" data-search="PSO 距離觸發輸出 Aerotech PSO 教學 pso 距離 觸發 aerotech">
-          <div class="nc-title">⚡ PSO 距離觸發輸出</div>
-          <div class="nc-desc">Aerotech PSO 教學</div>
-          <div class="nc-tag">雷射/運控</div>
+        <a class="card" href="PSO_note.html" target="_blank" data-search="PSO 距離觸發輸出 Aerotech PSO 教學 pso 距離 觸發 aerotech" style="--c:#ff7a7a">
+          <span class="ic">⚡</span>
+          <span class="tx"><b class="nm">PSO 距離觸發輸出</b><span class="de">Aerotech PSO 教學</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
-        <a class="note-card gold" href="A3200_Setup_note.html" target="_blank" data-search="A3200 建機 / 韌體燒錄 設定與燒錄圖解 a3200 建機 韌體 firmware">
-          <div class="nc-title">🔧 A3200 建機 / 韌體燒錄</div>
-          <div class="nc-desc">設定與燒錄圖解</div>
-          <div class="nc-tag">雷射/運控</div>
+        <a class="card" href="A3200_Setup_note.html" target="_blank" data-search="A3200 建機 / 韌體燒錄 設定與燒錄圖解 a3200 建機 韌體 firmware" style="--c:#e0b84a">
+          <span class="ic">🔧</span>
+          <span class="tx"><b class="nm">A3200 建機 / 韌體燒錄</b><span class="de">設定與燒錄圖解</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
-        <a class="note-card gold" href="Automation1_Setup_note.html" target="_blank" data-search="Automation1 建機設定 EasyTune / Homing automation1 建機 easytune homing">
-          <div class="nc-title">🔧 Automation1 建機設定</div>
-          <div class="nc-desc">EasyTune / Homing</div>
-          <div class="nc-tag">雷射/運控</div>
+        <a class="card" href="Automation1_Setup_note.html" target="_blank" data-search="Automation1 建機設定 EasyTune / Homing automation1 建機 easytune homing" style="--c:#e0b84a">
+          <span class="ic">🔧</span>
+          <span class="tx"><b class="nm">Automation1 建機設定</b><span class="de">EasyTune / Homing</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
-        <a class="note-card gold" href="FirmwareConvert_note.html" target="_blank" data-search="A3200↔Automation1 韌體轉換 雙向轉換 韌體 轉換 a3200 automation1">
-          <div class="nc-title">🔁 A3200↔Automation1 韌體轉換</div>
-          <div class="nc-desc">雙向轉換</div>
-          <div class="nc-tag">雷射/運控</div>
+        <a class="card" href="FirmwareConvert_note.html" target="_blank" data-search="A3200↔Automation1 韌體轉換 雙向轉換 韌體 轉換 a3200 automation1" style="--c:#e0b84a">
+          <span class="ic">🔁</span>
+          <span class="tx"><b class="nm">A3200↔Automation1 韌體轉換</b><span class="de">雙向轉換</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
-        <a class="note-card red" href="Anchor_note.html" target="_blank" data-search="定位點 座標基準/誤差補正 定位點 座標 補正">
-          <div class="nc-title">📍 定位點</div>
-          <div class="nc-desc">座標基準/誤差補正</div>
-          <div class="nc-tag">雷射/運控</div>
+        <a class="card" href="Anchor_note.html" target="_blank" data-search="定位點 座標基準/誤差補正 定位點 座標 補正" style="--c:#ff7a7a">
+          <span class="ic">📍</span>
+          <span class="tx"><b class="nm">定位點</b><span class="de">座標基準/誤差補正</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
-        <a class="note-card red" href="Oscilloscope.html" target="_blank" data-search="示波器概述 量測 示波器 oscilloscope">
-          <div class="nc-title">📈 示波器概述</div>
-          <div class="nc-desc">量測</div>
-          <div class="nc-tag">雷射/運控</div>
+        <a class="card" href="Oscilloscope.html" target="_blank" data-search="示波器概述 量測 示波器 oscilloscope" style="--c:#ff7a7a">
+          <span class="ic">📈</span>
+          <span class="tx"><b class="nm">示波器概述</b><span class="de">量測</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
-        <a class="note-card blue" href="Signal_Integrity_Explorer.html" target="_blank" data-search="信號完整性與反射 訊號反射 信號 完整性 反射">
-          <div class="nc-title">📡 信號完整性與反射</div>
-          <div class="nc-desc">訊號反射</div>
-          <div class="nc-tag">雷射/運控</div>
+        <a class="card" href="Signal_Integrity_Explorer.html" target="_blank" data-search="信號完整性與反射 訊號反射 信號 完整性 反射" style="--c:#5aa9ff">
+          <span class="ic">📡</span>
+          <span class="tx"><b class="nm">信號完整性與反射</b><span class="de">訊號反射</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
-        <a class="note-card red" href="RS.html" target="_blank" data-search="RS 通訊介紹 RS232/485 rs232 rs485 通訊">
-          <div class="nc-title">🔌 RS 通訊介紹</div>
-          <div class="nc-desc">RS232/485</div>
-          <div class="nc-tag">雷射/運控</div>
+        <a class="card" href="RS.html" target="_blank" data-search="RS 通訊介紹 RS232/485 rs232 rs485 通訊" style="--c:#ff7a7a">
+          <span class="ic">🔌</span>
+          <span class="tx"><b class="nm">RS 通訊介紹</b><span class="de">RS232/485</span></span>
+          <span class="tg">雷射/運控</span>
         </a>
       </div>
-    </div>
+    </section>
     <!-- 分類：📘 工程知識 -->
-    <div data-cat-block>
-      <h2 class="cat-title">📘 工程知識</h2>
-      <div class="card-grid">
-        <a class="note-card red" href="Engineering_Glossary.html" target="_blank" data-search="工程詞彙 Real Time / PID… 工程 詞彙 pid real time">
-          <div class="nc-title">📘 工程詞彙</div>
-          <div class="nc-desc">Real Time / PID…</div>
-          <div class="nc-tag">工程知識</div>
+    <section class="catsec" id="eng" data-cat-block style="--c:#c08bff">
+      <h2 class="cat"><span class="cat-ic">📘</span>工程知識<span class="cat-n">4 篇</span></h2>
+      <div class="grid">
+        <a class="card" href="Engineering_Glossary.html" target="_blank" data-search="工程詞彙 Real Time / PID… 工程 詞彙 pid real time" style="--c:#ff7a7a">
+          <span class="ic">📘</span>
+          <span class="tx"><b class="nm">工程詞彙</b><span class="de">Real Time / PID…</span></span>
+          <span class="tg">工程知識</span>
         </a>
-        <a class="note-card red" href="Engineering_English.html" target="_blank" data-search="工程英文 常用英文 工程 英文 english">
-          <div class="nc-title">🔤 工程英文</div>
-          <div class="nc-desc">常用英文</div>
-          <div class="nc-tag">工程知識</div>
+        <a class="card" href="Engineering_English.html" target="_blank" data-search="工程英文 常用英文 工程 英文 english" style="--c:#ff7a7a">
+          <span class="ic">🔤</span>
+          <span class="tx"><b class="nm">工程英文</b><span class="de">常用英文</span></span>
+          <span class="tg">工程知識</span>
         </a>
-        <a class="note-card red" href="Work_note.html" target="_blank" data-search="工程筆記 雜項 工程 筆記">
-          <div class="nc-title">🗃️ 工程筆記</div>
-          <div class="nc-desc">雜項</div>
-          <div class="nc-tag">工程知識</div>
+        <a class="card" href="Work_note.html" target="_blank" data-search="工程筆記 雜項 工程 筆記" style="--c:#ff7a7a">
+          <span class="ic">🗃️</span>
+          <span class="tx"><b class="nm">工程筆記</b><span class="de">雜項</span></span>
+          <span class="tg">工程知識</span>
         </a>
-        <a class="note-card red" href="Iphone.html" target="_blank" data-search="iPhone 比較 規格比較 iphone 比較">
-          <div class="nc-title">📱 iPhone 比較</div>
-          <div class="nc-desc">規格比較</div>
-          <div class="nc-tag">工程知識</div>
+        <a class="card" href="Iphone.html" target="_blank" data-search="iPhone 比較 規格比較 iphone 比較" style="--c:#ff7a7a">
+          <span class="ic">📱</span>
+          <span class="tx"><b class="nm">iPhone 比較</b><span class="de">規格比較</span></span>
+          <span class="tg">工程知識</span>
         </a>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">

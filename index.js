@@ -130,7 +130,8 @@ function initBackToTop() {
 
 /* ---------- ⑥ 進場淡入（為主要區塊加 .reveal） ---------- */
 function initReveal() {
-  document.querySelectorAll(".note-card, section, .term-card, figure.shot").forEach((el, i) => {
+  // 首頁卡片(.card)、分類區(.catsec)、舊卡片與章節都做進場淡入
+  document.querySelectorAll(".card, .catsec, .note-card, section, .term-card, figure.shot").forEach((el, i) => {
     el.classList.add("reveal");
     el.style.animationDelay = Math.min(i * 40, 400) + "ms";
   });
