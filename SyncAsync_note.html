@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同步與非同步 · 工作筆記</title><link rel="stylesheet" href="index.css"><script defer src="index.js"></script>
+</head><body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">⏱️ 同步與非同步</h1>
+  <p>同步方法簡單直觀但會阻塞呼叫執行緒；非同步方法不阻塞、適合高併發與 I/O 密集操作，但結構較複雜。</p>
+
+  <!-- 第一節：如何判斷同步 -->
+  <section><h2><span class="arrow">▶</span> 如何判斷一個方法是同步的</h2>
+    <div class="api-section"><h3>📌 以 .Home() 為例</h3>
+      <p>可以從幾個方面推斷 <code>.Home()</code> 是同步方法：</p>
+      <ul>
+        <li><strong>返回型別與關鍵字：</strong>若為非同步，通常回傳 <code>Task</code> 或 <code>Task&lt;T&gt;</code> 且宣告為 <code>async</code>。但使用上並未看到類似 <code>await this.myController.Commands.Axes[2].Motion.Home()</code> 的用法，也沒有返回任何 Task，因此它是同步的。</li>
+        <li><strong>方法設計慣例：</strong>在多數控制器 API（尤其傳統機台控制系統）中，像 Home 這樣的回原點動作通常是同步呼叫——呼叫後將指令下達給硬體並等待處理完成，再返回控制權。</li>
+        <li><strong>程式碼行為：</strong>在 <code>try</code> 區塊中直接呼叫 <code>.Home()</code>，後續沒有額外處理任何非同步機制（如註冊回調、等待回覆），也暗示它是執行完畢後才返回的同步方法。</li>
+      </ul>
+      <p>綜合以上理由，<code>.Home()</code> 是同步方法，即必須等它執行完畢（或產生例外）後，程式才會繼續執行 <code>try</code> 區塊之外的程式碼。</p>
+    </div>
+  </section>
+
+  <!-- 第二節：同步 -->
+  <section><h2><span class="arrow">▶</span> 同步方法的優缺點</h2>
+    <div class="api-section"><h3>📌 優點</h3>
+      <ul>
+        <li><strong>邏輯簡單直觀：</strong>程式碼依序執行，流程清晰易懂，撰寫和除錯相對容易。</li>
+        <li><strong>即時回饋結果：</strong>呼叫方法會直接等待其完成並返回結果，適合需要確切完成狀態時使用。</li>
+      </ul>
+      <h3>📌 缺點</h3>
+      <ul>
+        <li><strong>阻塞呼叫執行緒：</strong>若操作較耗時（網路請求、I/O、複雜計算），整個呼叫執行緒（如 UI 主執行緒）會被卡住，導致介面凍結或回應遲緩。</li>
+        <li><strong>難以多工處理：</strong>多個耗時任務同時處理時，可能導致系統資源利用效率低下，影響整體效能。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第三節：非同步 -->
+  <section><h2><span class="arrow">▶</span> 非同步方法的優缺點</h2>
+    <div class="api-section"><h3>📌 優點</h3>
+      <ul>
+        <li><strong>不阻塞呼叫執行緒：</strong>等待操作完成時釋放呼叫執行緒（如 UI 執行緒），使應用程式保持流暢與回應性。</li>
+        <li><strong>適合高併發與 I/O 密集：</strong>可讓多個任務並行運行（網路或檔案操作），提升系統效能與資源利用率。</li>
+        <li><strong>較好的擴充性：</strong>更易配合現代多核心處理器，透過非阻塞等待與回調機制提供更高並發處理能力。</li>
+      </ul>
+      <h3>📌 缺點</h3>
+      <ul>
+        <li><strong>程式碼結構較複雜：</strong>需用 async-await、回呼（callback）、事件等機制管理完成狀態，流程不那麼直觀，有時產生「回調地獄」。</li>
+        <li><strong>錯誤處理較複雜：</strong>錯誤可能發生在回呼或 await 後的部分，錯誤處理、除錯與追踪都較困難。</li>
+        <li><strong>狀態管理複雜：</strong>非同步任務可能與其他同步或非同步部分交互，需額外管理狀態，防止競爭條件或邏輯錯誤。</li>
+      </ul>
+    </div>
+    <div class="api-section"><h3>📌 小結</h3>
+      <p>同步方法在簡單、直觀的場景下非常合適，尤其操作耗時不長或必須確保完整執行結果時；但當需要保持 UI 回應、處理高併發或耗時操作（網路、I/O）時，非同步方法能提供更好的效能與使用者體驗，儘管可能因結構與錯誤處理而增加複雜性。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body></html>

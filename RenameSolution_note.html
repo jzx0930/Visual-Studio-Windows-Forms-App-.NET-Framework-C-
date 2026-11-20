@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方案/專案改名 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<!-- 頂部返回列 -->
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">✏️ 方案/專案改名</h1>
+  <p>完整示範在 Visual Studio 中重新命名方案與專案的流程（範例：LaserProcess_LCE 改為 LaserProcess_LCW）。參考：dotblogs.com.tw/JWPL102216/2017/03/26/174308。</p>
+
+  <!-- 重建方案 -->
+  <section>
+    <h2><span class="arrow">▶</span> 重建方案</h2>
+    <div class="api-section">
+      <p>先修改方案名稱，開啟檔案後對其點擊右鍵，重建方案。</p>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_01.png" alt="修改方案名稱"><figcaption>修改方案名稱</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_02.png" alt="開啟檔案，右鍵，重建方案"><figcaption>2. 開啟檔案，對其右鍵，重建方案</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 重新命名專案 -->
+  <section>
+    <h2><span class="arrow">▶</span> 重新命名專案</h2>
+    <div class="api-section">
+      <p>對專案點擊右鍵重新命名後重建，再進入屬性更改名稱。</p>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_03.png" alt="對專案右鍵，重新命名、重建專案"><figcaption>3. 對專案右鍵重新命名 4. 重建專案</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_04.png" alt="進入屬性更改名稱"><figcaption>5. 對專案右鍵 6. 進入屬性 7. 更改名稱 8-9. 點擊並更改名稱</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 修改 Program.cs 與組件名稱 -->
+  <section>
+    <h2><span class="arrow">▶</span> 修改 Program.cs 與組件名稱</h2>
+    <div class="api-section">
+      <p>於專案內找到 <code>Program.cs</code>，點擊後按 F7，利用燈泡（螺絲起子）選項重新命名。</p>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_05.png" alt="Program.cs 按 F7 重新命名"><figcaption>10. 找到 Program.cs 按 F7；11. 原名 LaserProcess_LCE 先改為 LaserProcess_LCW；12. 按螺絲起子選擇「將 LaserProcess_LCE 重新命名為 LaserProcess_LCW」</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_06.png" alt="移除專案，至方案中修改名稱"><figcaption>13. 右鍵 14. 移除 15. 至方案中修改專案名稱</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 重新加入專案 -->
+  <section>
+    <h2><span class="arrow">▶</span> 重新加入專案完成改名</h2>
+    <div class="api-section">
+      <p>對方案右鍵加入既有專案，選擇剛修改資料夾中的 .csproj 檔即完成。</p>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_07.png" alt="對方案右鍵加入專案"><figcaption>16. 對方案右鍵 17. 加入 18. 點擊</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_08.png" alt="進入修改後的專案資料夾選擇 .csproj"><figcaption>19. 進入剛修改的專案資料夾，選擇 .CSPROJ 檔</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_09.png" alt="確認專案加入"><figcaption>確認專案成功加入方案</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/renamesln/renamesln_10.png" alt="重新命名流程完成"><figcaption>20. 以上就完成重新命名流程</figcaption></figure>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

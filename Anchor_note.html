@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>定位點 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">📍 定位點</h1>
+  <p>定位點的觀念：誤差補正順序、直角與極座標的差異與轉換，以及用相機成像 / 雷射試打 / 公版軟體三法建立 Z 軸（與 XY 軸）基準。</p>
+  <section>
+    <h2><span class="arrow">▶</span> 定位點與座標系統（直角 / 極座標）</h2>
+    <div class="api-section">
+      <p>先補正旋轉誤差，再補正 XY 水平/垂直誤差。</p>
+      <p>位置座標與極座標是描述平面上點的兩種方式。直角座標（笛卡兒座標）用兩個垂直距離 (x, y) 定位，適合描述直線運動；極座標用點到原點的距離 (r) 與對正 x 軸的夾角 (θ) 定位，適合表示圓形運動。</p>
+      <p>直角座標：由有序數值 (x, y) 組成，x 為水平距離、y 為垂直距離。優點是直觀易懂、適合描述直線關係，例如地圖網格座標。</p>
+      <p>極座標：由距離 r 與角度 θ 組成，即 (r, θ)。r 為點與極點（原點）的距離，θ 為與極軸（通常是正 x 軸）的夾角。能簡單表示點與圓心的距離與方向，適合圓形、扇形或旋轉運動，廣泛用於數學、物理、工程、導航與機器人學。</p>
+      <p>兩者轉換：直角 → 極座標 r = √(x² + y²)、θ = arctan(y/x)；極座標 → 直角 x = r·cos(θ)、y = r·sin(θ)。</p>
+      <p>振鏡還有一個功能是可以轉動圖層角度：目前 LCN2 切下來的成品不是完全水平、會有歪斜，因為銅箔貼在陶瓷板上及入料會有角度偏差。</p>
+      <p>建立 Z 軸基準資訊可用以下三種方式，以利後續調整：</p>
+      <ol class="step-list">
+    <li>
+      <p>相機成像法：移動 Z 軸、觀察相機視覺成像是否清晰，儲存成像最清晰時的 Z 軸座標作為焦點位置。</p>
+      <figure class="shot"><img src="image/pptx/anchor/anchor_01.png" alt="定位點：Z 軸基準建立"><figcaption>定位點：Z 軸基準建立</figcaption></figure>
+    </li>
+    <li>
+      <p>雷射試打法：移動 Z 軸進行雷射試打、觀察加工孔徑大小，孔徑最小時的 Z 軸高度即為雷射焦點位置。</p>
+    </li>
+    <li>
+      <p>公版軟體量測法：使用雷射共焦的公版軟體，調整 Z 軸使軟體內顯示數值為 0，儲存此時 Z 軸高度作為量測基準。</p>
+    </li>
+      </ol>
+      <p>完成上述三項 Z 軸資訊建立後，有助於後續加工參數的精準調整與定位；同樣的概念也可應用於 XY 軸的基準建立與調整。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

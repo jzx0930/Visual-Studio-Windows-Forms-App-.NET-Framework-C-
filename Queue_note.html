@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隊列 Queue · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">📬 隊列 Queue</h1>
+  <p>C# 的 <code>Queue&lt;T&gt;</code> 是先進先出（FIFO）的資料結構，常用於批次處理檔案與任務排隊。</p>
+
+  <!-- 第一節：基本概念與宣告，預設展開 -->
+  <section>
+    <h2><span class="arrow">▶</span> 基本概念與宣告</h2>
+    <div class="api-section">
+      <h3>📌 什麼是 Queue</h3>
+      <p>在 C# 中，<code>Queue&lt;T&gt;</code> 是一個先進先出（FIFO, First-In-First-Out）的資料結構，最先加入隊列的元素會最先被取出。它很適合依序處理一連串的工作，例如批次處理檔案或任務排隊。</p>
+
+      <h3>📌 宣告範例</h3>
+      <p>以下宣告一個私有、用來儲存字串的佇列：</p>
+      <pre><code>private Queue&lt;string&gt; _AllJobxFileQueue = new Queue&lt;string&gt;();</code></pre>
+
+      <h3>📌 各部分說明</h3>
+      <ul>
+        <li><strong>private</strong>：表示這個變數是私有的，只能在定義它的類別內部存取。</li>
+        <li><strong>Queue&lt;string&gt;</strong>：泛型隊列，元素類型為 <code>string</code>，代表這個佇列儲存一連串字串。</li>
+        <li><strong>_AllJobxFileQueue</strong>：變數名稱，通常用來表示其中存放的是所有 <code>.jobx</code> 檔案的路徑或相關字串資訊。</li>
+        <li><strong>= new Queue&lt;string&gt;();</strong>：建立並初始化一個新的 <code>Queue&lt;string&gt;</code> 實例，使它後續可用於儲存與取出字串。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第二節：Enqueue / Dequeue 操作範例 -->
+  <section>
+    <h2><span class="arrow">▶</span> 加入與取出（Enqueue / Dequeue）</h2>
+    <div class="api-section">
+      <h3>📌 完整操作範例</h3>
+      <p>依次將幾個檔案名稱加入佇列，再依序取出：</p>
+      <pre><code>// 初始化隊列
+Queue&lt;string&gt; _AllJobxFileQueue = new Queue&lt;string&gt;();
+
+// 將檔案名稱加入佇列：先進先出
+_AllJobxFileQueue.Enqueue("File1.jobx"); // 隊列現在：["File1.jobx"]
+_AllJobxFileQueue.Enqueue("File2.jobx"); // 隊列現在：["File1.jobx", "File2.jobx"]
+_AllJobxFileQueue.Enqueue("File3.jobx"); // 隊列現在：["File1.jobx", "File2.jobx", "File3.jobx"]
+
+// 取出元素
+string first = _AllJobxFileQueue.Dequeue(); // 取出 "File1.jobx"，剩下：["File2.jobx", "File3.jobx"]
+
+// 觀察目前隊列內容
+foreach (var file in _AllJobxFileQueue)
+{
+    Console.WriteLine(file);
+}
+// 輸出順序將是：
+// File2.jobx
+// File3.jobx</code></pre>
+
+      <h3>📌 運作說明</h3>
+      <ul>
+        <li><strong>Enqueue</strong>：把一個新的字串加入隊列的尾部。</li>
+        <li><strong>Dequeue</strong>：取出隊列最前面的元素（也就是最先加入的元素）並將其移除。上例呼叫 <code>Dequeue</code> 會得到 <code>"File1.jobx"</code>，隊列仍保留 <code>"File2.jobx"</code> 與 <code>"File3.jobx"</code>。</li>
+        <li><strong>Peek</strong>：僅檢查第一個元素，佇列保持不變（不移除）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第三節：應用情境 -->
+  <section>
+    <h2><span class="arrow">▶</span> 應用情境</h2>
+    <div class="api-section">
+      <h3>📌 適合使用 Queue 的場合</h3>
+      <p>這樣的設計讓使用者可以依序處理每一個加入隊列的檔案或字串，而不必擔心順序被打亂。常用於批次處理檔案、任務排隊等情境。</p>
+      <p>例如在加工流程中，如果有多個刀具檔案需要依序執行，將它們依次儲存於該隊列中，再逐一處理，就非常適合使用 Queue 的方式。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

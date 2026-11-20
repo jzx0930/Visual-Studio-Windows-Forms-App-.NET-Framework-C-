@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>背景作業 BackgroundWorker · 工作筆記</title><link rel="stylesheet" href="index.css"><script defer src="index.js"></script>
+</head><body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🧵 背景作業 BackgroundWorker</h1>
+  <p>BackgroundWorker 是 .NET Framework 提供的組件，讓耗時工作在背景執行緒運行，不阻塞主（UI）執行緒，避免介面卡住或凍結。</p>
+
+  <!-- 第一節：原理與特性 -->
+  <section><h2><span class="arrow">▶</span> 原理與主要特性</h2>
+    <div class="api-section"><h3>📌 三個核心事件</h3>
+      <ul>
+        <li><strong>DoWork 事件：</strong>背景工作開始時引發，於此事件處理程式中執行你定義的耗時工作（大量計算或 I/O 操作），可透過參數傳遞資料。</li>
+        <li><strong>ProgressChanged 事件：</strong>若將 <code>WorkerReportsProgress</code> 設為 <code>true</code>，可在工作進行中呼叫 <code>ReportProgress</code> 傳送進度數值；此事件用來更新 UI 的進度條、標籤等。</li>
+        <li><strong>RunWorkerCompleted 事件：</strong>當 DoWork 完成（正常結束、發生例外或被取消）後引發；可讀取執行結果、處理例外或更新 UI。</li>
+      </ul>
+    </div>
+    <div class="api-section"><h3>📌 工作原理</h3>
+      <ul>
+        <li><strong>非同步運作：</strong>呼叫 <code>RunWorkerAsync</code> 後，於背景執行緒開始執行耗時工作，主執行緒仍可接收鍵盤、滑鼠事件與更新畫面。</li>
+        <li><strong>跨執行緒通訊：</strong>內建機制可從背景執行緒傳送進度到 UI 執行緒，完成後將結果傳回主執行緒；主要透過 <code>SynchronizationContext</code> 實現，避免跨執行緒存取問題。</li>
+        <li><strong>取消操作支援：</strong>設定 <code>WorkerSupportsCancellation</code> 為 <code>true</code> 後可收到取消請求；須在 DoWork 中定期檢查 <code>CancellationPending</code> 屬性並視需要退出工作流程。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第二節：完整範例 -->
+  <section><h2><span class="arrow">▶</span> 完整範例：計算 1 到 10 的總和</h2>
+    <div class="api-section"><h3>📌 範例程式碼</h3>
+      <p>以下範例計算 1 到 10 的總和並回報進度，用 Console 輸出模擬進度更新（實際 WinForm 中通常會更新 UI 控件）。</p>
+      <pre><code>using System;
+using System.ComponentModel;
+using System.Threading;
+
+namespace BackgroundWorkerExample
+{
+    class Program
+    {
+        // 宣告一個 BackgroundWorker 變數
+        static BackgroundWorker worker = new BackgroundWorker();
+
+        static void Main(string[] args)
+        {
+            // 設定可回報進度以及支援取消
+            worker.WorkerReportsProgress = true;
+            worker.WorkerSupportsCancellation = true;
+
+            // 設定事件處理程式
+            worker.DoWork += Worker_DoWork;
+            worker.ProgressChanged += Worker_ProgressChanged;
+            worker.RunWorkerCompleted += Worker_RunWorkerCompleted;
+
+            // 開始背景作業
+            worker.RunWorkerAsync(); // 如需要可傳遞一個參數
+
+            // 模擬主執行緒的其它操作
+            Console.WriteLine("計算開始，主執行緒不被凍結...");
+            Console.WriteLine("按下任意鍵可以模擬取消作業。");
+            Console.ReadKey();
+
+            // 模擬使用者取消作業
+            if (worker.WorkerSupportsCancellation)
+            {
+                worker.CancelAsync();
+            }
+
+            // 防止主應用程式過早結束
+            Console.ReadLine();
+        }
+
+        // DoWork：在背景執行緒中執行耗時動作
+        private static void Worker_DoWork(object sender, DoWorkEventArgs e)
+        {
+            int sum = 0;
+            // 計算 1 到 10 的總和
+            for (int i = 1; i &lt;= 10; i++)
+            {
+                // 檢查是否有取消請求
+                if (worker.CancellationPending)
+                {
+                    e.Cancel = true;
+                    return;
+                }
+
+                sum += i;
+                Thread.Sleep(500);            // 模擬耗時操作，每次暫停 500 毫秒
+
+                worker.ReportProgress(i * 10); // 回報進度百分比
+            }
+
+            // 將結果傳給 RunWorkerCompleted 的 e.Result
+            e.Result = sum;
+        }
+
+        // ProgressChanged：更新進度（一般此處會更新 UI）
+        private static void Worker_ProgressChanged(object sender, ProgressChangedEventArgs e)
+        {
+            Console.WriteLine("計算進度: {0}%", e.ProgressPercentage);
+        }
+
+        // RunWorkerCompleted：作業完成後呼叫（含正常、取消或錯誤）
+        private static void Worker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            if (e.Cancelled)
+            {
+                Console.WriteLine("作業被取消!");
+            }
+            else if (e.Error != null)
+            {
+                Console.WriteLine("作業發生錯誤: " + e.Error.Message);
+            }
+            else
+            {
+                Console.WriteLine("作業完成! 1 到 10 的總和為: " + e.Result);
+            }
+        }
+    }
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- 第三節：範例說明 -->
+  <section><h2><span class="arrow">▶</span> 範例說明</h2>
+    <div class="api-section"><h3>📌 設定階段</h3>
+      <p>在 <code>Main</code> 中先建立 BackgroundWorker，設定支援進度回報與取消，接著綁定三個事件處理程式：</p>
+      <ul>
+        <li><strong>DoWork：</strong>背景執行緒要執行的長時間工作，此處進行累加運算。</li>
+        <li><strong>ProgressChanged：</strong>接收進度更新資訊，這裡用 Console 輸出進度百分比。</li>
+        <li><strong>RunWorkerCompleted：</strong>DoWork 完成後呼叫，依作業結果作出對應回應（完成、取消或錯誤）。</li>
+      </ul>
+      <h3>📌 執行階段</h3>
+      <p>呼叫 <code>RunWorkerAsync()</code> 後，DoWork 迴圈於背景執行緒計算 1 到 10 的總和。每次迴圈模擬休息 500 毫秒（代表耗時操作），並透過 <code>ReportProgress</code> 回報目前進度。</p>
+      <h3>📌 取消與完成</h3>
+      <p>主執行緒接收到按鍵後發出取消請求；DoWork 中若發現 <code>CancellationPending</code> 為 <code>true</code> 就退出迴圈，並在 RunWorkerCompleted 提示作業已取消。若能正常完成，則顯示計算總和的結果。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body></html>

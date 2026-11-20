@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSO 距離觸發輸出 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">⚡ PSO 距離觸發輸出</h1>
+  <p>PSO（位置同步輸出）距離觸發的完整教學：從四大設定步驟、控制軸概念、訊號型態、Track/Pulse/Window 等 SDK 方法，到解析度補償與硬體接線限制。</p>
+  <section>
+    <h2><span class="arrow">▶</span> PSO 四大設定步驟與概觀</h2>
+    <div class="api-section">
+      <p>設定 PSO（Position Synchronized Output，位置同步輸出）通常可拆成四個步驟：</p>
+      <ol class="step-list">
+    <li>
+      <p>指定軸向：指定哪些軸向參與向量距離的計算。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_01.png" alt="PSO 教學投影片 1"><figcaption>PSO 教學投影片 1</figcaption></figure>
+    </li>
+    <li>
+      <p>指定 PSO 觸發事件間距：可設為工件上的固定距離，或由資料陣列載入的自訂間距；也能設定進入/離開特定區域（視窗）或振鏡雷射開啟時才觸發。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_02.png" alt="PSO 教學投影片 2"><figcaption>PSO 教學投影片 2</figcaption></figure>
+    </li>
+    <li>
+      <p>設計 PSO 輸出脈衝序列：設定每個觸發事件的輸出波形、波形啟動與縮放。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_03.png" alt="PSO 教學投影片 3"><figcaption>PSO 教學投影片 3</figcaption></figure>
+    </li>
+    <li>
+      <p>指定哪些觸發事件需產生輸出：於所有事件、點陣圖控制、視窗控制、位元遮罩控制、或僅雷射開啟時輸出；多數方法可混搭。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_04.png" alt="PSO 教學投影片 4"><figcaption>PSO 教學投影片 4</figcaption></figure>
+    </li>
+      </ol>
+      <figure class="shot"><img src="image/pptx/pso/pso_05.png" alt="PSO 教學投影片 5"><figcaption>PSO 教學投影片 5</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_06.png" alt="PSO 教學投影片 6"><figcaption>PSO 教學投影片 6</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_07.png" alt="PSO 教學投影片 7"><figcaption>PSO 教學投影片 7</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_08.png" alt="PSO 教學投影片 8"><figcaption>PSO 教學投影片 8</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_09.png" alt="PSO 教學投影片 9"><figcaption>PSO 教學投影片 9</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_10.png" alt="PSO 教學投影片 10"><figcaption>PSO 教學投影片 10</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_11.png" alt="PSO 教學投影片 11"><figcaption>PSO 教學投影片 11</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> Part-Speed PSO：部分速度位置同步輸出</h2>
+    <div class="api-section">
+      <p>部分速度 PSO（Part-Speed PSO）是 Aerotech 高階 PSO 控制器功能的追蹤模式，根據指令向量速度發出高速、低延遲的輸出脈衝。</p>
+      <p>傳統 PSO 需要直接存取最多三個軸的編碼器回饋來計算向量行進距離（以平方和方程計算觸發間隔），在部分應用中成為限制。</p>
+      <p>透過 Automation1 控制器與 Part-Speed PSO，即使編碼器回饋為非線性或無法取得，也能根據加工工具相對於零件的速度指令來控制 PSO 輸出。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_12.png" alt="PSO 教學投影片 12"><figcaption>PSO 教學投影片 12</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_13.png" alt="PSO 教學投影片 13"><figcaption>PSO 教學投影片 13</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_14.png" alt="PSO 教學投影片 14"><figcaption>PSO 教學投影片 14</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> 控制軸 vs 來源軸：為何用 Z 軸 / 虛擬軸承載 PSO</h2>
+    <div class="api-section">
+      <p>在 A3200 指定 Z 軸（或任一選定軸）作為 PSO 控制軸時，該軸不必執行實際運動，也不受 PSO 觸發與輸出行為影響。它的角色是「邏輯綁定者」而非「物理執行者」。</p>
+      <p>PSO 功能綁定在某個軸上執行，但觸發條件由指定的 TrackInput 來源決定。例如 Z 軸綁定 PSO、追蹤的卻是 X、Y 軸位置，Z 軸本身可以完全不動，不會造成運動負擔或 IO 行為。</p>
+      <p>SDK 中所有 PSO 函式都要求軸編號，因此需要指定一個「持有者」。你也可以把 PSO 綁在完全獨立的虛擬軸（例如系統未使用的軸號），只要該軸已註冊於 A3200 控制器配置即可。</p>
+      <p>關鍵問答整理：控制軸（OutputPulse 的 Axis）是虛擬/控制軸，用來承載 PSO 控制邏輯；監聽軸（來源軸）只提供位置資料、不可作為脈衝輸出軸。單軸驅動器（如 XC4e）之所以能承載多個邏輯軸，是因為邏輯軸由控制器軟體定義，不一定需要馬達或回授；實體脈衝訊號則由控制軸所屬驅動器（如 XC4e）的 AUX I/O 送出。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_15.png" alt="PSO 教學投影片 15"><figcaption>PSO 教學投影片 15</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_16.png" alt="PSO 教學投影片 16"><figcaption>PSO 教學投影片 16</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_17.png" alt="PSO 教學投影片 17"><figcaption>PSO 教學投影片 17</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_18.png" alt="PSO 教學投影片 18"><figcaption>PSO 教學投影片 18</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_19.png" alt="PSO 教學投影片 19"><figcaption>PSO 教學投影片 19</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_20.png" alt="PSO 教學投影片 20"><figcaption>PSO 教學投影片 20</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_21.png" alt="PSO 教學投影片 21"><figcaption>PSO 教學投影片 21</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_22.png" alt="PSO 教學投影片 22"><figcaption>PSO 教學投影片 22</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_23.png" alt="PSO 教學投影片 23"><figcaption>PSO 教學投影片 23</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> 訊號型態（TTL / 差動）與核心 Track SDK 方法</h2>
+    <div class="api-section">
+      <p>TTL 訊號：單端訊號，一條線傳邏輯高低（0V=低、5V/3.3V=高）。優點是簡單便宜好接；缺點是抗干擾差、距離短，適合近距離、雜訊小的場合。PSO 對應接線為 TTL 端子與 GND 相連，雷射觸發端需支援 TTL 輸入。</p>
+      <p>差動訊號（Differential）：成對訊號線（PSO+ / PSO−），接收端以電壓差判斷邏輯（PSO+&gt;PSO− 為高）。抗干擾極強、可長距離傳輸（數十公尺以上），但需接收端具差動輸入能力（如 RS-422）。PSO 對應接線使用 PSO+ 與 PSO− 兩條線，雷射須支援差動輸入。</p>
+      <p>比喻：TTL 像一個人喊「我是高電壓」，環境吵就可能被蓋掉；差動像兩個人一喊高一喊低，接收方聽的是兩者「落差」，即使同時被雜訊干擾差異仍準確。</p>
+      <p>核心 SDK 方法（Track / Array / Control 系列）簽名：</p>
+      <pre><code>Array Method (Axis, ControllerVariable, StartIndex, NumberOfElements)
+Control Method (Axis, Mode)
+TrackInput Method (Axis, Source1, Source2, Source3)
+TrackDirection Method (Axis, DBitMask)   // Bit=軸號x2 正向禁止；Bit=軸號x2+1 反向禁止
+TrackReset Method (Axis, RBitMask)
+TrackScale Method (Axis, PreScale1, PreScale2, PreScale3)</code></pre>
+      <figure class="shot"><img src="image/pptx/pso/pso_24.png" alt="PSO 教學投影片 24"><figcaption>PSO 教學投影片 24</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_25.png" alt="PSO 教學投影片 25"><figcaption>PSO 教學投影片 25</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_26.png" alt="PSO 教學投影片 26"><figcaption>PSO 教學投影片 26</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_27.png" alt="PSO 教學投影片 27"><figcaption>PSO 教學投影片 27</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_28.png" alt="PSO 教學投影片 28"><figcaption>PSO 教學投影片 28</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_29.png" alt="PSO 教學投影片 29"><figcaption>PSO 教學投影片 29</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> 脈衝輸出：Pulse / OutputPulse 與多脈衝延遲</h2>
+    <div class="api-section">
+      <p>脈衝與輸出脈衝相關方法：</p>
+      <pre><code>Pulse Method (Axis, TotalTime, OnTime)
+OutputPulse Method (Axis)
+OutputPulse Method (Axis, OutputSelect)
+PulseCyclesOrDelayCyclesOnly Method (Axis, TotalTime, OnTime, NumCycles)
+PulseCyclesOrDelayCyclesAndDelay Method (Axis, TotalTime, OnTime, NumCycles, DelayTime)
+PulseCyclesOrDelayDelayOnly Method (Axis, TotalTime, OnTime, DelayTime)</code></pre>
+      <p>OutputPulse(Axis) 的 Axis 是虛擬/控制軸，承載 PSO 控制邏輯，不是參與運動的來源軸；來源軸只參與位置判斷，實體脈衝由控制軸所屬驅動器送出。</p>
+      <p>參數意義：NumCycles 代表每次觸發送出幾個週期脈衝；DelayTime 代表觸發事件後等待多久才送脈衝；TotalTime / OnTime 定義每個脈衝週期及雷射開啟時間（例如 1000 µs / 500 µs）。</p>
+      <p>選用建議：需高速連續出光用 PulseCyclesOrDelayCyclesOnly；需延遲後再出多個脈衝用 PulseCyclesOrDelayCyclesAndDelay；只需延遲加單一脈衝用 PulseCyclesOrDelayDelayOnly。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_30.png" alt="PSO 教學投影片 30"><figcaption>PSO 教學投影片 30</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_31.png" alt="PSO 教學投影片 31"><figcaption>PSO 教學投影片 31</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_32.png" alt="PSO 教學投影片 32"><figcaption>PSO 教學投影片 32</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_33.png" alt="PSO 教學投影片 33"><figcaption>PSO 教學投影片 33</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_34.png" alt="PSO 教學投影片 34"><figcaption>PSO 教學投影片 34</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_35.png" alt="PSO 教學投影片 35"><figcaption>PSO 教學投影片 35</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_36.png" alt="PSO 教學投影片 36"><figcaption>PSO 教學投影片 36</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_37.png" alt="PSO 教學投影片 37"><figcaption>PSO 教學投影片 37</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_38.png" alt="PSO 教學投影片 38"><figcaption>PSO 教學投影片 38</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_39.png" alt="PSO 教學投影片 39"><figcaption>PSO 教學投影片 39</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_40.png" alt="PSO 教學投影片 40"><figcaption>PSO 教學投影片 40</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> Window 窗口控制：出光允許區 / 禁光區</h2>
+    <div class="api-section">
+      <p>Window（窗口）用來設定脈衝觸發的有效範圍條件，讓系統只在指定位置區段內才發脈衝，避免在非目標區出光。控制器持續監控來源軸位置回授，只有進入 Window 範圍時才允許發脈衝，相當於一個「出光允許區域」。</p>
+      <p>在 XC4e 驅動器上可用 Window 1 或 Window 2；舊型如 Npaq MP 只支援 Window 1。</p>
+      <p>常用 Window 方法：</p>
+      <pre><code>WindowControl (Axis, Mode)
+WindowInput (Axis, WindowNumber, Source)
+WindowInputInvert (Axis, WindowNumber, Source)   // 反向：未進入窗口才出光（禁光區）
+WindowOn (Axis, WindowNumber) / WindowOnInvert (Axis, WindowNumber)
+WindowOff (Axis, WindowNumber)   // 停用判斷但保留計數器
+WindowLoad (Axis, WindowNumber, Value)   // 手動載入計數值、重定出光基準
+WindowRange (Axis, WindowNumber, LowValue, HighValue)   // 直接用 counts
+WindowRangeArray (Axis, WindowNumber, StartIndex, NumElements)
+WindowRangeArrayEdge (Axis, WindowNumber, StartIndex, NumElements, EdgeCode)
+WindowReset (Axis, WindowNumber, BitMask)</code></pre>
+      <p>反向邏輯差異：WindowOnInvert 是針對整個 Window 判斷邏輯反轉（不含來源設定）；WindowInputInvert 則針對來源資料（Source）做反向並同時指定來源軸。多來源軸聯合判斷時，建議用 WindowInputInvert 搭配 WindowControl → WindowOn。</p>
+      <p>WindowRange 使用 encoder counts（不需另呼叫 UNITS2COUNTS），若用工程單位（mm、度）要先手動換算，例如 6°~30° 以約 32.8889 counts/度換算為 197~987 counts。WindowReset 的 BitMask：1=每個 Marker 都觸發 Reset、2=第一次 Marker 才解除歸零、3=兩者結合。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_41.png" alt="PSO 教學投影片 41"><figcaption>PSO 教學投影片 41</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_42.png" alt="PSO 教學投影片 42"><figcaption>PSO 教學投影片 42</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_43.png" alt="PSO 教學投影片 43"><figcaption>PSO 教學投影片 43</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_44.png" alt="PSO 教學投影片 44"><figcaption>PSO 教學投影片 44</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_45.png" alt="PSO 教學投影片 45"><figcaption>PSO 教學投影片 45</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_46.png" alt="PSO 教學投影片 46"><figcaption>PSO 教學投影片 46</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_47.png" alt="PSO 教學投影片 47"><figcaption>PSO 教學投影片 47</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_48.png" alt="PSO 教學投影片 48"><figcaption>PSO 教學投影片 48</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_49.png" alt="PSO 教學投影片 49"><figcaption>PSO 教學投影片 49</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_50.png" alt="PSO 教學投影片 50"><figcaption>PSO 教學投影片 50</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_51.png" alt="PSO 教學投影片 51"><figcaption>PSO 教學投影片 51</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_52.png" alt="PSO 教學投影片 52"><figcaption>PSO 教學投影片 52</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_53.png" alt="PSO 教學投影片 53"><figcaption>PSO 教學投影片 53</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_54.png" alt="PSO 教學投影片 54"><figcaption>PSO 教學投影片 54</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_55.png" alt="PSO 教學投影片 55"><figcaption>PSO 教學投影片 55</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_56.png" alt="PSO 教學投影片 56"><figcaption>PSO 教學投影片 56</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_57.png" alt="PSO 教學投影片 57"><figcaption>PSO 教學投影片 57</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> 解析度不一致與 TrackScale 合成比例補償</h2>
+    <div class="api-section">
+      <p>問題：XY 兩軸解析度不一樣，合成比例要怎麼設？兩軸速度不同會有影響嗎？</p>
+      <p>假設 X 軸 10000 counts/mm、Y 軸 5000 counts/mm。若希望 PSO 的合成距離是「實際物理距離」而非純 encoder counts，就要在 TrackScale 做比例補償：</p>
+      <pre><code>myController.Commands.PSO.TrackInput(psoAxis, 0, 1);  // 參與合成的 X、Y 軸
+myController.Commands.PSO.TrackScale(psoAxis, 1, 2);  // X:1, Y:2（補償 Y 軸解析度較低）</code></pre>
+      <p>Y 軸每 mm 只有 5000 counts，乘上 scale=2 等效於 10000 counts/mm，這樣合成距離才會是「X mm + Y mm」而非「X counts + Y counts」。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_58.png" alt="PSO 教學投影片 58"><figcaption>PSO 教學投影片 58</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_59.png" alt="PSO 教學投影片 59"><figcaption>PSO 教學投影片 59</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_60.png" alt="PSO 教學投影片 60"><figcaption>PSO 教學投影片 60</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_61.png" alt="PSO 教學投影片 61"><figcaption>PSO 教學投影片 61</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_62.png" alt="PSO 教學投影片 62"><figcaption>PSO 教學投影片 62</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_63.png" alt="PSO 教學投影片 63"><figcaption>PSO 教學投影片 63</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_64.png" alt="PSO 教學投影片 64"><figcaption>PSO 教學投影片 64</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_65.png" alt="PSO 教學投影片 65"><figcaption>PSO 教學投影片 65</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_66.png" alt="PSO 教學投影片 66"><figcaption>PSO 教學投影片 66</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_67.png" alt="PSO 教學投影片 67"><figcaption>PSO 教學投影片 67</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_68.png" alt="PSO 教學投影片 68"><figcaption>PSO 教學投影片 68</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_69.png" alt="PSO 教學投影片 69"><figcaption>PSO 教學投影片 69</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_70.png" alt="PSO 教學投影片 70"><figcaption>PSO 教學投影片 70</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_71.png" alt="PSO 教學投影片 71"><figcaption>PSO 教學投影片 71</figcaption></figure>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> 硬體接線與 PSO1 / PSO2 / PSO3 能力限制</h2>
+    <div class="api-section">
+      <p>硬體條件與角色分工：X 軸具 PSO2 能力，可同時監控 X 與 Y 位置，適合做等間距觸發的主控軸。</p>
+      <p>A. PSO 輸出（X 軸 AUX I/O）：Pin 19 → PSO+（差分正）或 TTL 輸出；Pin 20 → PSO−（差分負）；Pin 21 → GND。外部設備若只接受 TTL(5V) 可用 Pin 19 與 Pin 21；長距離/高頻建議用 RS-422 差分對。</p>
+      <p>B. 多軸位置同步（X 主 → Y 從）：X 軸 Sync Port 設為 Master、Y 軸 Sync Port 設為 Follower，使用 Aerotech 專用 CBL-SYNC 差分線纜（3/5/7/10 m）。</p>
+      <p>驅動器型號限制：目前機台為 Automation1-XC4e-20-EB0-MX2-PSO1-SX0，其中 PSO1 表示「單軸 PSO」，每個驅動器只能追蹤一個軸的編碼器觸發，無法用 X+Y 合成位置或雙軸條件觸發單一 PSO 輸出，因此也無法在曲線（圓弧、貝茲、螺旋）上等距觸發。</p>
+      <p>若需跨軸同步（依 XY 合成位置觸發），需升級 PSO 模組為 PSO2（雙軸）或 PSO3（三軸），並搭配 I/O 擴充板（如 EB1）。需求規格：Automation1-XC4e-20-EB1-MX2-PSO2-SX0。</p>
+      <figure class="shot"><img src="image/pptx/pso/pso_72.png" alt="PSO 教學投影片 72"><figcaption>PSO 教學投影片 72</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_73.png" alt="PSO 教學投影片 73"><figcaption>PSO 教學投影片 73</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_74.png" alt="PSO 教學投影片 74"><figcaption>PSO 教學投影片 74</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_75.png" alt="PSO 教學投影片 75"><figcaption>PSO 教學投影片 75</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_76.png" alt="PSO 教學投影片 76"><figcaption>PSO 教學投影片 76</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_77.png" alt="PSO 教學投影片 77"><figcaption>PSO 教學投影片 77</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_78.png" alt="PSO 教學投影片 78"><figcaption>PSO 教學投影片 78</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_79.png" alt="PSO 教學投影片 79"><figcaption>PSO 教學投影片 79</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_80.png" alt="PSO 教學投影片 80"><figcaption>PSO 教學投影片 80</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_81.png" alt="PSO 教學投影片 81"><figcaption>PSO 教學投影片 81</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/pso/pso_82.png" alt="PSO 教學投影片 82"><figcaption>PSO 教學投影片 82</figcaption></figure>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRC16 校驗 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<!-- 頂部返回列 -->
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🧮 CRC16 校驗</h1>
+  <p>以 CRC-16/CCITT 為例，手算示範字串「1234」如何一步步得到 CRC 校驗碼。</p>
+
+  <!-- 資料轉 ASCII -->
+  <section>
+    <h2><span class="arrow">▶</span> 資料轉 ASCII 十六進位</h2>
+    <div class="api-section">
+      <p>先把要校驗的字串依 ASCII 碼查表，轉成對應的十六進位位元組。</p>
+      <pre><code>字串 "1234" 的 ASCII 對應十六進位：
+0x31  0x32  0x33  0x34
+ '1'   '2'   '3'   '4'</code></pre>
+    </div>
+  </section>
+
+  <!-- 多項式規則 -->
+  <section>
+    <h2><span class="arrow">▶</span> CRC-16/CCITT 規則</h2>
+    <div class="api-section">
+      <p>CRC-16/CCITT 的初始值為 <code>0xFFFF</code>，使用的多項式為 x^16 + x^12 + x^5 + 1。</p>
+      <p>這個規則會在第 16、12、5、0 位上為「1」，其餘為「0」，對應的二進位與十六進位如下：</p>
+      <pre><code>多項式 (x^16 + x^12 + x^5 + 1)
+2 進制：0001 0000 0010 0001
+16 進制：0x1021</code></pre>
+      <p>計算方式：用資料多項式去除以這個固定多項式，得到的餘數就是 CRC 校驗碼。在計算過程中，每當最高位是 1，就要與多項式做一次 XOR。</p>
+    </div>
+  </section>
+
+  <!-- Step0 初始化 -->
+  <section>
+    <h2><span class="arrow">▶</span> Step 0：初始化並帶入第一個位元組</h2>
+    <div class="api-section">
+      <p>把 CRC 暫存器初始化為 0xFFFF，再與第一個位元組 0x31 做 XOR。</p>
+      <pre><code>初始化 CRC 暫存器 = 0xFFFF = 1111 1111 1111 1111
+第一個位元組 "1" = 0x0031 = 0000 0000 0011 0001
+------------------------------------------------
+XOR 後        CRC =          1111 1111 1100 1110</code></pre>
+    </div>
+  </section>
+
+  <!-- Step1 逐位移位 -->
+  <section>
+    <h2><span class="arrow">▶</span> Step 1：逐位移位與 XOR（8 次）</h2>
+    <div class="api-section">
+      <p>一個位元組有 8 位，因此要移位 8 次。每一次的判斷規則：</p>
+      <ul>
+        <li>若最高位 = 1 → 先左移（右邊補 0），再與多項式 0x1021 做 XOR。</li>
+        <li>若最高位 = 0 → 不做 XOR，只左移。</li>
+      </ul>
+      <p>以下為前幾次移位的手算過程（本範例每次最高位皆為 1）：</p>
+      <pre><code>當前 CRC = 1111 1111 1100 1110  (最高位 = 1)
+左移 CRC = 1111 1111 1001 1100
+0x1021   = 0001 0000 0010 0001
+------------------------------------------------
+當前 CRC = 1110 1111 1011 1101  (最高位 = 1)
+左移 CRC = 1101 1111 0111 1010
+0x1021   = 0001 0000 0010 0001
+------------------------------------------------
+當前 CRC = 1100 1111 0101 1011  (最高位 = 1)
+左移 CRC = 1001 1110 1011 0110
+0x1021   = 0001 0000 0010 0001
+------------------------------------------------
+當前 CRC = 1000 1110 1001 0111  (最高位 = 1)</code></pre>
+      <p>依相同規則繼續移位，直到處理完該位元組的 8 位，再換下一個位元組重複 Step 1，全部位元組處理完畢後的暫存器值即為最終 CRC 校驗碼。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

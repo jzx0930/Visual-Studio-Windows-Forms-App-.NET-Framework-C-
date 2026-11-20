@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# XML 文件註解規範 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">📄 C# XML 文件註解規範</h1>
+  <p>依微軟規範撰寫的 XML 文件註解，可被編譯器、IntelliSense 與文件產生工具解析，提升開發效率與可讀性。</p>
+
+  <!-- 第一節：IntelliSense，預設展開 -->
+  <section>
+    <h2><span class="arrow">▶</span> IntelliSense 是什麼</h2>
+    <div class="api-section">
+      <h3>📌 概述</h3>
+      <p>IntelliSense 是微軟 Visual Studio 及其他支援 C# 開發的 IDE 中內建的一項功能，提供多種智能輔助功能，讓編寫程式碼時更加高效和準確。</p>
+
+      <h3>📌 主要功能</h3>
+      <ul>
+        <li><strong>自動完成功能：</strong>當你輸入程式碼時，會根據上下文自動彈出可用的變數、方法、屬性等列表，方便快速選取正確選項，減少打字及記憶錯誤。</li>
+        <li><strong>參數資訊：</strong>當你在呼叫方法時，能顯示該方法的參數列表與說明，讓你立即瞭解每個參數的用途及型別，免去翻閱文件的麻煩。</li>
+        <li><strong>語法錯誤提示：</strong>在你輸入程式碼的同時，會即時檢查語法錯誤或拼寫錯誤，提前告知可能存在的問題。</li>
+        <li><strong>快速文件參考：</strong>如果你的類別或方法有撰寫 XML 文件註解，當你懸停在這些代碼上時，會自動顯示這些註解內容，幫助理解該代碼的功能與使用方法。</li>
+      </ul>
+      <p>總結來說，IntelliSense 大大提升了開發者的效率和準確性，讓大家能更快而準確地完成程式碼的編寫，並在撰寫代碼時隨時得到所需的幫助資訊。</p>
+    </div>
+  </section>
+
+  <!-- 第二節：標準標籤列表 -->
+  <section>
+    <h2><span class="arrow">▶</span> 標準 XML 文件註解標籤</h2>
+    <div class="api-section">
+      <h3>📌 常見標準標籤</h3>
+      <p>以下標籤依據微軟規範設計，能夠被編譯器、IntelliSense 以及文件產生工具正確解析和使用：</p>
+      <table>
+        <thead>
+          <tr><th>標籤</th><th>用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>&lt;summary&gt;</code></td><td>提供類型、方法、屬性等成員的簡要描述，這段文字會出現在 IntelliSense 中，幫助使用者快速瞭解該成員的用途。</td></tr>
+          <tr><td><code>&lt;remarks&gt;</code></td><td>提供更詳盡的說明或補充信息，通常超出 <code>&lt;summary&gt;</code> 的簡短描述範圍。</td></tr>
+          <tr><td><code>&lt;param name="參數名稱"&gt;</code></td><td>說明方法的具體參數。name 屬性必須與方法定義中的參數名稱一致，內文描述該參數的意義和用法。</td></tr>
+          <tr><td><code>&lt;typeparam name="型別參數名稱"&gt;</code></td><td>描述泛型方法或類別中型別參數的用途，與 <code>&lt;param&gt;</code> 類似，但專門針對泛型型別。</td></tr>
+          <tr><td><code>&lt;returns&gt;</code></td><td>說明方法的返回值。如果方法沒有返回值則通常不會使用此標籤。</td></tr>
+          <tr><td><code>&lt;exception cref="例外類型"&gt;</code></td><td>描述方法可能拋出的例外。cref 屬性指定關注的例外類型，內文說明在何種情況下會拋出此例外。</td></tr>
+          <tr><td><code>&lt;example&gt;</code></td><td>提供一個或多個使用示例，透過程式碼範例說明如何使用該成員。</td></tr>
+          <tr><td><code>&lt;see cref="參考對象"&gt;</code></td><td>在文件中引用相關的類型或成員，通常呈現為超連結格式，方便使用者參考相關資訊。</td></tr>
+          <tr><td><code>&lt;seealso cref="參考對象"&gt;</code></td><td>與 <code>&lt;see&gt;</code> 類似，但用來提供額外的參考資料或建議參見的其他成員。</td></tr>
+          <tr><td><code>&lt;value&gt;</code></td><td>專門用於屬性，描述該屬性所包含的數值或意義。</td></tr>
+          <tr><td><code>&lt;c&gt;</code></td><td>標示內聯程式碼片段，讓程式碼區域在說明文字中以特殊格式顯示。</td></tr>
+          <tr><td><code>&lt;code&gt;</code></td><td>定義格式化好的程式碼區塊，通常會保留縮排與格式，方便閱讀與複製程式碼。</td></tr>
+          <tr><td><code>&lt;para&gt;</code></td><td>標示文字中的新段落，可以使文件內容排版更清晰。</td></tr>
+          <tr><td><code>&lt;list&gt;</code></td><td>建立列表，可設定屬性（例如 <code>type="bullet"</code> 或 <code>type="number"</code>）以呈現無序或有序列表。</td></tr>
+          <tr><td><code>&lt;include&gt;</code></td><td>允許從外部 XML 文件中包含註釋內容，適用於重複使用文件說明內容的場合。</td></tr>
+          <tr><td><code>&lt;inheritdoc&gt;</code></td><td>表示從父類或介面繼承文件註解，在大型系統中讓文件維護更具一致性，新版 C# 與 Visual Studio 均支援。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第三節：範例與小結 -->
+  <section>
+    <h2><span class="arrow">▶</span> 撰寫範例與小結</h2>
+    <div class="api-section">
+      <h3>📌 方法註解範例</h3>
+      <pre><code>/// &lt;summary&gt;
+/// 計算兩個整數的總和。
+/// &lt;/summary&gt;
+/// &lt;param name="a"&gt;第一個加數。&lt;/param&gt;
+/// &lt;param name="b"&gt;第二個加數。&lt;/param&gt;
+/// &lt;returns&gt;兩數相加的結果。&lt;/returns&gt;
+public int Add(int a, int b)
+{
+    return a + b;
+}</code></pre>
+
+      <h3>📌 小結</h3>
+      <p>這些標籤均屬於 C# XML 文件註解標準的一部分，主要根據尖括號 <code>&lt; &gt;</code> 所包圍的標籤名稱來進行識別。使用這些標籤可以讓你的程式文件更易讀、能夠由工具自動生成 API 文件，並在開發過程中提供豐富的說明資訊。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

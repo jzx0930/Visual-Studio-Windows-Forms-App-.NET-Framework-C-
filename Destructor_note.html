@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>解構子 Destructor · 工作筆記</title><link rel="stylesheet" href="index.css"><script defer src="index.js"></script>
+</head><body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🧹 解構子 Destructor</h1>
+  <p>解構子是物件導向中的特殊方法，用於「清理物件在執行過程中分配的資源」，在物件被銷毀或超出作用範圍時自動執行。</p>
+
+  <!-- 第一節：觀念 -->
+  <section><h2><span class="arrow">▶</span> 解構子的作用</h2>
+    <div class="api-section"><h3>📌 主要作用</h3>
+      <ul>
+        <li><strong>釋放資源：</strong>若物件使用了非托管資源（檔案、資料庫連線、網路連線），可用解構子釋放。</li>
+        <li><strong>執行清理工作：</strong>在物件生命週期結束時執行清理邏輯，確保系統運行平穩。</li>
+        <li><strong>避免記憶體洩漏：</strong>適當釋放資源，防止記憶體洩漏或系統資源過度消耗。</li>
+      </ul>
+      <p>在 C# 中，解構子以 <code>~</code> 符號加上類別名稱定義，例如 <code>~ClassName()</code>。</p>
+    </div>
+  </section>
+
+  <!-- 第二節：範例 -->
+  <section><h2><span class="arrow">▶</span> C# 解構子範例</h2>
+    <div class="api-section"><h3>📌 建構子 + 解構子</h3>
+      <pre><code>using System;
+
+class Resource
+{
+    // 模擬資源，如檔案或連線
+    public string ResourceName { get; set; }
+
+    // 建構子：初始化資源
+    public Resource(string resourceName)
+    {
+        ResourceName = resourceName;
+        Console.WriteLine($"Resource '{ResourceName}' created.");
+    }
+
+    // 解構子：釋放資源
+    ~Resource()
+    {
+        Console.WriteLine($"Resource '{ResourceName}' destroyed.");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        // 建立 Resource 物件
+        Resource res = new Resource("ExampleResource");
+
+        // 在這裡可以執行其他程式碼
+
+        // 離開程式作用範圍後，解構子會自動呼叫
+        Console.WriteLine("End of Main.");
+    }
+}</code></pre>
+      <p>輸出結果（實際執行過程可能略有不同，因為解構子的執行時間由垃圾回收器決定）：</p>
+      <pre><code>Resource 'ExampleResource' created.
+End of Main.
+Resource 'ExampleResource' destroyed.</code></pre>
+    </div>
+  </section>
+
+  <!-- 第三節：重點 -->
+  <section><h2><span class="arrow">▶</span> 說明與注意事項</h2>
+    <div class="api-section"><h3>📌 重點整理</h3>
+      <ul>
+        <li>建構子負責初始化 <code>ResourceName</code> 並印出建立資源的訊息。</li>
+        <li>解構子 <code>~Resource()</code> 在物件被銷毀時自動執行，釋放資源並印出銷毀訊息。</li>
+        <li>C# 的垃圾回收機制（Garbage Collector, GC）負責管理物件記憶體，解構子通常由 GC 自動呼叫，<strong>執行時間不可確定</strong>。</li>
+      </ul>
+      <h3>📌 托管 vs 非托管資源</h3>
+      <p>C# 的解構子<strong>僅適用於釋放非托管資源</strong>；若要釋放託管資源（Managed Resources），應改用 <code>IDisposable</code> 介面與 <code>Dispose()</code> 方法。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body></html>

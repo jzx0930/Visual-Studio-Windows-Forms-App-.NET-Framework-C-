@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>枚舉 Enum · 工作筆記</title><link rel="stylesheet" href="index.css"><script defer src="index.js"></script>
+</head><body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🔢 枚舉 Enum</h1>
+  <p>枚舉是一種特殊的資料型態，用來定義一組「具名的常數」，讓程式碼更具可讀性，並避免使用魔法數字（magic numbers）。</p>
+
+  <!-- 第一節：觀念 -->
+  <section><h2><span class="arrow">▶</span> 枚舉是什麼</h2>
+    <div class="api-section"><h3>📌 基本概念</h3>
+      <ul>
+        <li>在 C# 中使用 <code>enum</code> 關鍵字來宣告一個枚舉。</li>
+        <li>預設情況下，每個成員對應一個整數值，<strong>從 0 開始依序遞增</strong>，也可自行指定某成員的數值。</li>
+        <li>使用具名常數取代數字，可提高<strong>可讀性</strong>、<strong>可維護性</strong>與<strong>型別安全性</strong>。</li>
+      </ul>
+    </div>
+    <div class="api-section"><h3>📌 實務範例：自動對焦模式</h3>
+      <p>定義一個私有枚舉 <code>AutoFocusType</code>，描述不同的自動對焦模式，程式中需指定對焦模式時即可使用具名常數，而不用直接寫數字。</p>
+      <pre><code>private enum AutoFocusType // 定義私有枚舉：不同的自動對焦模式
+{
+    Default,    // 預設對焦模式（值為 0）
+    Camera,     // 以相機為基準（值為 1）
+    Laser,      // 以雷射為基準（值為 2）
+    AutoProcess // 自動加工流程中使用（值為 3）
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- 第二節：完整範例 -->
+  <section><h2><span class="arrow">▶</span> 完整範例：交通號誌 + switch</h2>
+    <div class="api-section"><h3>📌 定義枚舉並搭配 switch 判斷</h3>
+      <p>此範例定義一個交通號誌枚舉，依所選顏色用 <code>switch</code> 輸出不同訊息。</p>
+      <pre><code>using System;
+
+namespace EnumExample
+{
+    // 定義枚舉 TrafficLight，代表交通號誌狀態
+    enum TrafficLight
+    {
+        Red,    // 紅燈（預設值 0）
+        Yellow, // 黃燈（值為 1）
+        Green   // 綠燈（值為 2）
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // 用枚舉定義變數，指定為 Green
+            TrafficLight currentLight = TrafficLight.Green;
+
+            Console.WriteLine("Current Traffic Light is: " + currentLight);
+
+            // 依號誌狀態做不同處理
+            switch (currentLight)
+            {
+                case TrafficLight.Red:
+                    Console.WriteLine("Stop!");
+                    break;
+                case TrafficLight.Yellow:
+                    Console.WriteLine("Prepare to stop!");
+                    break;
+                case TrafficLight.Green:
+                    Console.WriteLine("Go!");
+                    break;
+                default:
+                    Console.WriteLine("Unknown state!");
+                    break;
+            }
+        }
+    }
+}</code></pre>
+      <h3>📌 說明</h3>
+      <ul>
+        <li>定義 <code>TrafficLight</code> 枚舉，包含 Red、Yellow、Green 三個成員。</li>
+        <li><code>Main</code> 中宣告 <code>currentLight</code> 並設為 <code>TrafficLight.Green</code>。</li>
+        <li>用 <code>switch</code> 依枚舉值給出對應指示，例如 Green 時輸出 "Go!"。</li>
+        <li>此範例與原始程式碼中的 <code>AutoFocusType</code> 作用相似，都用來表示幾種不同的狀態或模式。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body></html>

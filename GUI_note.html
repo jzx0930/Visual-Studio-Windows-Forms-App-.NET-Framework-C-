@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUI / WinForms · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🖼️ GUI / WinForms</h1>
+  <p>GUI Event Method 是處理使用者與視覺介面互動事件的方法，充當使用者操作與程式內部邏輯之間的橋樑。</p>
+
+  <!-- 第一節：定義，預設展開 -->
+  <section>
+    <h2><span class="arrow">▶</span> 什麼是 GUI Event Method</h2>
+    <div class="api-section">
+      <h3>📌 定義</h3>
+      <p>在軟體開發中，「GUI Event Method」指的是與圖形使用者介面（GUI, Graphical User Interface）相關聯的事件（Event）處理方法。當使用者與介面進行互動（例如按下按鈕、移動滑鼠、變更下拉選單的值等）時，程式會自動呼叫這些方法來處理相應的行為。</p>
+      <p>當你在視窗程式（或其他 GUI 應用程式）中設計各種按鈕、文字方塊或其他控件時，可以為這些控件指定事件處理程式（Event Handlers），這些程式就是所謂的 GUI Event Method。</p>
+    </div>
+  </section>
+
+  <!-- 第二節：職責 -->
+  <section>
+    <h2><span class="arrow">▶</span> GUI Event Method 的職責</h2>
+    <div class="api-section">
+      <h3>📌 三大任務</h3>
+      <ul>
+        <li><strong>捕捉使用者操作：</strong>當使用者進行某個操作（例如點擊按鈕）時，系統將觸發一個事件。</li>
+        <li><strong>處理事件：</strong>與該事件綁定的 GUI Event Method 會被呼叫，並根據具體業務邏輯來處理這個操作。例如當點擊「開始加工」按鈕時，事件方法可能會啟動一項長時間執行的任務或更新介面上相關資訊。</li>
+        <li><strong>介面更新：</strong>事件方法通常會依據操作結果更新 GUI 上的狀態、顯示訊息或啟用/禁用其他控件，以便給予使用者即時的回饋。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第三節：範例 -->
+  <section>
+    <h2><span class="arrow">▶</span> 範例</h2>
+    <div class="api-section">
+      <h3>📌 按鈕點擊事件方法</h3>
+      <pre><code>private void btn_ManualMode_AutoFocus2Camera_Click(object sender, EventArgs e)
+{
+    // 此方法就是當使用者按下「自動對焦到相機」按鈕時被呼叫，
+    // 負責關閉 UI 控制、啟動背景工作者進行對焦操作，
+    // 並在運算過程中更新按鈕狀態或顯示進度訊息。
+}</code></pre>
+      <p>這就是一個典型的 GUI Event Method，它能夠捕捉使用者對界面中「自動對焦到相機」按鈕的點擊動作，並根據該操作執行相應的後續處理。</p>
+      <p>因此，GUI Event Method 就是用來處理使用者與程式視覺介面互動時所產生的各種事件，充當著使用者操作與程式內部邏輯之間的橋樑。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

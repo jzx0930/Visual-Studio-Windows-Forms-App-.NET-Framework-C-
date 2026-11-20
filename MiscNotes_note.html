@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VS 雜記 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<!-- 頂部返回列 -->
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🗒️ VS 雜記</h1>
+  <p>Visual Studio 與 C# 開發過程中的零散筆記與截圖彙整。</p>
+
+  <!-- 概念：類別名稱與型別名稱 -->
+  <section>
+    <h2><span class="arrow">▶</span> 同一個字的不同角色：類別名稱 vs 型別名稱</h2>
+    <div class="api-section">
+      <p>從語法結構來看，同一個字在不同語境下會扮演不同角色：</p>
+      <ul>
+        <li><code>CHPT_MES</code> 是你建立的類別，所以它的「類別名稱」是 CHPT_MES。</li>
+        <li>而當這行是在宣告欄位時，<code>CHPT_MES</code> 就是這個欄位的「型別名稱」。</li>
+      </ul>
+      <p>所以同一個字，在定義時是類別名稱、在宣告欄位時是型別名稱。</p>
+    </div>
+  </section>
+
+  <!-- 概念：私有欄位型別 -->
+  <section>
+    <h2><span class="arrow">▶</span> 私有欄位的型別解讀</h2>
+    <div class="api-section">
+      <p>以下寫法表示：你在某個類別中宣告了一個私有欄位 <code>_FormCHPT_MES</code>，它的型別是 <code>CHPT_Server_Interface</code> 命名空間裡定義的 Form 類別，也就是你自訂的視窗表單（例如用來管理 CHPT_MES 功能）。</p>
+      <pre><code>private CHPT_Server_Interface.Form _FormCHPT_MES;</code></pre>
+    </div>
+  </section>
+
+  <!-- 截圖彙整 -->
+  <section>
+    <h2><span class="arrow">▶</span> 相關截圖彙整</h2>
+    <div class="api-section">
+      <p>以下為筆記過程中擷取的相關畫面，依序排列。</p>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_01.png" alt="VS 雜記截圖"><figcaption>筆記截圖 01</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_02.png" alt="VS 雜記截圖"><figcaption>筆記截圖 02</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_03.png" alt="VS 雜記截圖"><figcaption>筆記截圖 03</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_04.png" alt="VS 雜記截圖"><figcaption>筆記截圖 04</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_05.png" alt="VS 雜記截圖"><figcaption>筆記截圖 05</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_06.png" alt="VS 雜記截圖"><figcaption>筆記截圖 06</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_07.png" alt="VS 雜記截圖"><figcaption>筆記截圖 07</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_08.png" alt="VS 雜記截圖"><figcaption>筆記截圖 08</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_09.png" alt="VS 雜記截圖"><figcaption>筆記截圖 09</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_10.png" alt="VS 雜記截圖"><figcaption>筆記截圖 10</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_11.png" alt="VS 雜記截圖"><figcaption>筆記截圖 11</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_12.png" alt="VS 雜記截圖"><figcaption>筆記截圖 12</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_13.png" alt="VS 雜記截圖"><figcaption>筆記截圖 13</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_14.png" alt="VS 雜記截圖"><figcaption>筆記截圖 14</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_15.png" alt="VS 雜記截圖"><figcaption>筆記截圖 15</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_16.png" alt="VS 雜記截圖"><figcaption>筆記截圖 16</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_17.png" alt="VS 雜記截圖"><figcaption>筆記截圖 17</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_18.png" alt="VS 雜記截圖"><figcaption>筆記截圖 18</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_19.png" alt="VS 雜記截圖"><figcaption>筆記截圖 19</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_20.png" alt="VS 雜記截圖"><figcaption>筆記截圖 20</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_21.png" alt="VS 雜記截圖"><figcaption>筆記截圖 21</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_22.png" alt="VS 雜記截圖"><figcaption>筆記截圖 22</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_23.png" alt="VS 雜記截圖"><figcaption>筆記截圖 23</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/miscnotes/miscnotes_24.png" alt="VS 雜記截圖"><figcaption>筆記截圖 24</figcaption></figure>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

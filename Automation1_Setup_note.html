@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automation1 Studio 建機設定（EasyTune / Homing） · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🔧 Automation1 Studio 建機設定（EasyTune / Homing）</h1>
+  <p>Automation1 Studio 從連線更新韌體、Machine Setup 設軸與驅動器，到 EasyTune 自動調校與 Homing 回原點的完整圖解流程。</p>
+  <section>
+    <h2><span class="arrow">▶</span> 連線與更新韌體（Update Software）</h2>
+    <div class="api-section">
+      <p>開啟 Automation1 Studio、以 Local 進入，自動搜尋驅動器後更新驅動器軟體/韌體，直到 x 軸數值開始變動代表已連上。</p>
+      <ol class="step-list">
+    <li>
+      <p>開啟</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_01.png" alt="開啟"><figcaption>開啟</figcaption></figure>
+    </li>
+    <li>
+      <p>開啟後選擇Local進入</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_02.png" alt="開啟後選擇Local進入"><figcaption>開啟後選擇Local進入</figcaption></figure>
+    </li>
+    <li>
+      <p>進入後會發現錯誤，左上角選擇Configure，左側欄位選擇Machine Setup，按下Start</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_03.png" alt="進入後會發現錯誤，左上角選擇Configure，左側欄位選擇Machine Setup，按下Start"><figcaption>進入後會發現錯誤，左上角選擇Configure，左側欄位選擇Machine Setup，按下Start</figcaption></figure>
+    </li>
+    <li>
+      <p>自動尋驅動器(光纖線要接在軸卡端口)</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_04.png" alt="自動尋驅動器(光纖線要接在軸卡端口)"><figcaption>自動尋驅動器(光纖線要接在軸卡端口)</figcaption></figure>
+    </li>
+    <li>
+      <p>按下Update Software</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_05.png" alt="按下Update Software"><figcaption>按下Update Software</figcaption></figure>
+    </li>
+    <li>
+      <p>按下後進入讀取畫面</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_06.png" alt="按下後進入讀取畫面"><figcaption>按下後進入讀取畫面</figcaption></figure>
+    </li>
+    <li>
+      <p>此為搜尋到的結果，燈號欄位可以切換驅動器上的燈號讓他亮紅燈或是取消紅燈，讓你知道誰是誰</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_07.png" alt="此為搜尋到的結果，燈號欄位可以切換驅動器上的燈號讓他亮紅燈或是取消紅燈，讓你知道誰是誰"><figcaption>此為搜尋到的結果，燈號欄位可以切換驅動器上的燈號讓他亮紅燈或是取消紅燈，讓你知道誰是誰</figcaption></figure>
+    </li>
+    <li>
+      <p>按下Update</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_08.png" alt="按下Update"><figcaption>按下Update</figcaption></figure>
+    </li>
+    <li>
+      <p>自動更新中的畫面</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_09.png" alt="自動更新中的畫面"><figcaption>自動更新中的畫面</figcaption></figure>
+    </li>
+    <li>
+      <p>更新成功</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_10.png" alt="更新成功"><figcaption>更新成功</figcaption></figure>
+    </li>
+    <li>
+      <p>按下ok後自動離開更新模式</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_11.png" alt="按下ok後自動離開更新模式"><figcaption>按下ok後自動離開更新模式</figcaption></figure>
+    </li>
+    <li>
+      <p>可以看到x軸數值在變動了</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_12.png" alt="可以看到x軸數值在變動了"><figcaption>可以看到x軸數值在變動了</figcaption></figure>
+    </li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> Machine Setup：設定控制器、驅動器與軸</h2>
+    <div class="api-section">
+      <p>進入 Machine Setup 設定控制器名稱、配置 XC4e 驅動器對應的 HyperWire 通道與電壓，新增 Aerotech 平台裝置並把軸綁定到驅動器。</p>
+      <ol class="step-list">
+    <li>
+      <p>再次進入Machine Setup於Controller步驟可以設定控制器名稱</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_13.png" alt="再次進入Machine Setup於Controller步驟可以設定控制器名稱"><figcaption>再次進入Machine Setup於Controller步驟可以設定控制器名稱</figcaption></figure>
+    </li>
+    <li>
+      <p>Electrical Devices步驟可以配置XC4e 驅動器對應的 HyperWire 通道</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_14.png" alt="Electrical Devices步驟可以配置XC4e 驅動器對應的 HyperWire 通道"><figcaption>Electrical Devices步驟可以配置XC4e 驅動器對應的 HyperWire 通道</figcaption></figure>
+    </li>
+    <li>
+      <p>無法下一步</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_15.png" alt="無法下一步"><figcaption>無法下一步</figcaption></figure>
+    </li>
+    <li>
+      <p>電壓沒選選了可以下一步</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_16.png" alt="電壓沒選選了可以下一步"><figcaption>電壓沒選選了可以下一步</figcaption></figure>
+    </li>
+    <li>
+      <p>將不必要的軸刪除，並進入Add Device設置aerotech有的產品</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_17.png" alt="將不必要的軸刪除，並進入Add Device設置aerotech有的產品"><figcaption>將不必要的軸刪除，並進入Add Device設置aerotech有的產品</figcaption></figure>
+    </li>
+    <li>
+      <p>新增aerotech planar DL並依據平台上的貼紙選項進行設定</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_18.png" alt="新增aerotech planar DL並依據平台上的貼紙選項進行設定"><figcaption>新增aerotech planar DL並依據平台上的貼紙選項進行設定</figcaption></figure>
+    </li>
+    <li>
+      <p>設定玩的樣子</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_19.png" alt="設定玩的樣子"><figcaption>設定玩的樣子</figcaption></figure>
+    </li>
+    <li>
+      <p>將軸與驅動器綁定(拖曳進去)</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_20.png" alt="將軸與驅動器綁定(拖曳進去)"><figcaption>將軸與驅動器綁定(拖曳進去)</figcaption></figure>
+    </li>
+    <li>
+      <p>綁定完成，其中Inverted在想要改變方向性時進行勾選</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_21.png" alt="綁定完成，其中Inverted在想要改變方向性時進行勾選"><figcaption>綁定完成，其中Inverted在想要改變方向性時進行勾選</figcaption></figure>
+    </li>
+    <li>
+      <p>設定完成</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_22.png" alt="設定完成"><figcaption>設定完成</figcaption></figure>
+    </li>
+    <li>
+      <p>Automation1 Studio_23完成後會發現出現y軸了</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_23.png" alt="Automation1 Studio_23完成後會發現出現y軸了"><figcaption>Automation1 Studio_23完成後會發現出現y軸了</figcaption></figure>
+    </li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> EasyTune 調校</h2>
+    <div class="api-section">
+      <p>用 EasyTune 讓各軸自動移動並調整伺服參數，兩軸都完成後儲存所有參數。</p>
+      <ol class="step-list">
+    <li>
+      <p>按下EasyTune後</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_24.png" alt="按下EasyTune後"><figcaption>按下EasyTune後</figcaption></figure>
+    </li>
+    <li>
+      <p>開始後軸會開始自己移動調整，可以看到x軸被啟用了</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_25.png" alt="開始後軸會開始自己移動調整，可以看到x軸被啟用了"><figcaption>開始後軸會開始自己移動調整，可以看到x軸被啟用了</figcaption></figure>
+    </li>
+    <li>
+      <p>x軸調整完畢，y軸也一樣方式進行調整，2軸都完成後左下角儲存所有參數(調整過程中軸會發出聲音)</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_26.png" alt="x軸調整完畢，y軸也一樣方式進行調整，2軸都完成後左下角儲存所有參數(調整過程中軸會發出聲音)"><figcaption>x軸調整完畢，y軸也一樣方式進行調整，2軸都完成後左下角儲存所有參數(調整過程中軸會發出聲音)</figcaption></figure>
+    </li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> Homing 回原點</h2>
+    <div class="api-section">
+      <p>設定 Homing，讓軸先移到限位感測器、再反向找到編碼器 Marker 零點，執行後取得回原點結果。</p>
+      <ol class="step-list">
+    <li>
+      <p>如果沒有設定homeing哪裡按回home數值就是歸零而已</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_27.png" alt="如果沒有設定homeing哪裡按回home數值就是歸零而已"><figcaption>如果沒有設定homeing哪裡按回home數值就是歸零而已</figcaption></figure>
+    </li>
+    <li>
+      <p>選第一個 軸先移動到限位感測器，再反向移動直到找到編碼器的 Marker零點</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_28.png" alt="選第一個 軸先移動到限位感測器，再反向移動直到找到編碼器的 Marker零點"><figcaption>選第一個 軸先移動到限位感測器，再反向移動直到找到編碼器的 Marker零點</figcaption></figure>
+    </li>
+    <li>
+      <p>按下開始後會開始搜尋，結束後會出現下面資訊</p>
+      <figure class="shot"><img src="image/a1studio/a1studio_29.png" alt="按下開始後會開始搜尋，結束後會出現下面資訊"><figcaption>按下開始後會開始搜尋，結束後會出現下面資訊</figcaption></figure>
+    </li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

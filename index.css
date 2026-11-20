@@ -1,535 +1,282 @@
-/* =========================
-   全域設定與排版
-========================= */
+/* =====================================================================
+   工作經驗筆記站 — 共用樣式表 index.css（大改版）
+   設計：暗底 + 螢光綠科技感（保留原風格，重做成現代、響應式、可讀）
+   相容：沿用舊頁既有 class（.back-button/.note-list/.main-text/.sub-text/
+         section/.api-section/.arrow/.term-card/.copy-btn/table/pre/code…），
+         故所有既有筆記頁不改 HTML 也能自動套用新版外觀。
+   註：所有顏色/間距集中在 :root 變數，想換色只改這裡。
+   ===================================================================== */
+
+/* ---------- 設計變數（Design Tokens） ---------- */
+:root {
+  --bg: #0a0e0a;              /* 頁面底色（接近黑、帶一點綠） */
+  --bg-soft: #0f140f;         /* 區塊底色 */
+  --card: #121812;           /* 卡片底色 */
+  --card-2: #0d120d;         /* 卡片次底色 */
+  --border: #1f2a1f;         /* 一般邊框 */
+  --border-neon: #1f9d55;    /* 強調邊框（綠） */
+  --text: #e7f3e7;           /* 主要文字（柔白綠） */
+  --text-dim: #9fb4a0;       /* 次要文字 */
+  --accent: #35e07a;         /* 主強調色（螢光綠，比純 #0f0 柔和好讀） */
+  --accent-2: #7cf3a8;       /* 次強調色 */
+  --gold: #e0b84a;           /* 金色點綴（沿用原本 #d4af37 系） */
+  --danger: #ff5a5a;         /* 紅 */
+  --blue: #5aa9ff;           /* 藍 */
+  --radius: 14px;            /* 圓角 */
+  --radius-sm: 8px;
+  --shadow: 0 8px 30px rgba(0,0,0,.45);
+  --glow: 0 0 14px rgba(53,224,122,.35);
+  --maxw: 980px;             /* 內容最大寬度 */
+  --mono: "Cascadia Code", Consolas, "Fira Code", "DFKai-SB", monospace;
+  --sans: "Segoe UI", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+/* ---------- 基礎重置 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }           /* 錨點/回頂端平滑捲動 */
 body {
-  background-color: #000;
-  color: #fff;
-  font-family: "Segoe UI", sans-serif;
-  text-align: center;
   margin: 0;
-  padding: 30px;
-  border: 10px solid #00aa55;
-  animation: fadeInBody 1s ease-in;
+  padding: 0 0 80px;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(53,224,122,.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
+/* 容器：置中、限寬、左右留白（取代舊版固定寬度，手機也好看） */
+.content-wrapper,
+.page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: left;
+}
+
+/* ---------- 標題 ---------- */
 h1, .title {
-  font-size: 2.5em;
-  color: #0f0;
-  animation: fadeIn 1s ease-out;
-  font-family: "Comic Sans MS", "DFKai-SB", cursive;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);     /* 隨螢幕縮放 */
+  color: var(--accent);
+  letter-spacing: .5px;
+  text-shadow: var(--glow);
+  margin: .6em 0;
+}
+h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); color: var(--accent); margin: 1.6em 0 .6em; }
+h3 { font-size: 1.2rem; color: var(--gold); margin: 1.2em 0 .4em; }
+
+p { color: var(--text); margin: .8em 0; max-width: 70ch; }
+
+a { color: var(--accent-2); }
+a:hover { color: #fff; }
+
+/* ---------- 頂部列（返回主頁 / 麵包屑） ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 20px;
+  background: rgba(10,14,10,.8);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
 }
 
-h2, h3 {
-  color: #0f0;
-  margin-top: 40px;
-  margin-bottom: 20px;
-  animation: fadeInUp 0.8s ease-out forwards;
+/* 返回鈕（沿用 .back-button；重做成膠囊鈕） */
+.back-button {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, var(--accent), #15b85f);
+  color: #06210f; font-weight: 700; text-decoration: none;
+  padding: 8px 16px; border: none; border-radius: 999px;
+  box-shadow: var(--glow); cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  font-family: var(--sans);
 }
+.back-button:hover { transform: translateY(-2px); filter: brightness(1.08); color:#06210f; }
+.back-button.list-return { background: linear-gradient(135deg, var(--gold), #c79a2e); color:#1a1300; }
+.back-button.glow-orange { background: linear-gradient(135deg,#ffb04a,#ff8c00); color:#1a1300; }
 
-p {
-  font-size: 1.2em;
-  margin: 20px auto;
-  max-width: 800px;
-  line-height: 1.6;
-  animation: fadeIn 1.5s ease-out;
+/* ---------- 首頁 Hero ---------- */
+.hero { text-align: center; padding: 48px 20px 8px; }
+.hero h1 { margin: 0 0 8px; }
+.hero .subtitle { color: var(--text-dim); font-size: 1.05rem; margin: 0 auto; max-width: 60ch; }
+
+/* 搜尋框 */
+.search-wrap { max-width: 560px; margin: 24px auto 8px; padding: 0 20px; }
+.search-box {
+  width: 100%; padding: 14px 18px; font-size: 1rem;
+  color: var(--text); background: var(--card); border: 1px solid var(--border);
+  border-radius: 999px; outline: none; transition: border-color .2s, box-shadow .2s;
+  font-family: var(--sans);
 }
-.back-button.list-return {
-  background-color: #ffcc00;
-  color: #000;
-  box-shadow: 0 0 10px rgba(255, 204, 0, 0.6);
-  font-size: 1em;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-family: "Segoe UI", sans-serif;
+.search-box:focus { border-color: var(--border-neon); box-shadow: var(--glow); }
+.search-empty { text-align:center; color: var(--text-dim); margin: 24px; display: none; }
+
+/* 分類區塊標題 */
+.cat-title {
+  display: flex; align-items: center; gap: 10px;
+  margin: 36px 0 14px; color: var(--accent);
+  font-size: 1.25rem; font-weight: 700;
 }
+.cat-title::after { content:""; flex:1; height:1px; background: linear-gradient(90deg, var(--border-neon), transparent); }
 
-.back-button.list-return:hover {
-  background-color: #ffee88;
-  transform: scale(1.05);
+/* ---------- 筆記卡片牆（首頁） ---------- */
+.card-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
 }
-
-/* =========================
-   清單樣式
-========================= */
-.note-list {
-  list-style-type: decimal;
-  padding-left: 40px;
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: left;
+.note-card {
+  display: block; text-decoration: none; color: inherit;
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  position: relative; overflow: hidden;
 }
-
-.note-list li {
-  font-size: 1.2em;
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 2px dashed #d4af37;
-  animation: fadeIn 1.5s ease-out;
+.note-card::before {   /* 左側色條（用 data 類別 red/green/blue 著色） */
+  content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+  background: var(--accent);
 }
+.note-card.red::before { background: var(--danger); }
+.note-card.green::before { background: var(--accent); }
+.note-card.blue::before { background: var(--blue); }
+.note-card.gold::before { background: var(--gold); }
+.note-card:hover { transform: translateY(-4px); border-color: var(--border-neon); box-shadow: var(--shadow), var(--glow); }
+.note-card .nc-title { font-weight: 700; font-size: 1.08rem; color: var(--text); margin-bottom: 6px; }
+.note-card .nc-desc { color: var(--text-dim); font-size: .92rem; }
+.note-card .nc-tag { display:inline-block; margin-top:10px; font-size:.72rem; color: var(--accent); border:1px solid var(--border-neon); border-radius:999px; padding:2px 10px; }
 
-ul {
-  max-width: 800px;
-  margin: 20px auto;
-  padding-left: 20px;
-  line-height: 1.6;
+/* ---------- 舊版 note-list（清單式）相容樣式 ---------- */
+.note-list { list-style: decimal; padding-left: 28px; margin: 16px auto; max-width: var(--maxw); }
+.note-list li { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+.note-list a { text-decoration: none; }
+ul { max-width: var(--maxw); margin: 12px 0; padding-left: 22px; }
+li { margin: 4px 0; }
+.main-text { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.sub-text { margin-left: 1em; color: var(--text-dim); font-size: .95em; }
+
+/* ---------- 可展開章節（section + .api-section；配合 index.js） ---------- */
+section { margin: 18px 0; }
+section > h2 {
+  display:flex; align-items:center; gap:10px;
+  cursor: pointer; user-select: none;
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 12px 16px; margin: 0;
+  transition: border-color .2s, background .2s;
 }
-
-li {
-  font-size: 1.1em;
-  animation: fadeIn 1.2s ease-out;
-}
-
-/* =========================
-   文字樣式
-========================= */
-.main-text {
-  font-weight: bold;
-  margin-bottom: 6px;
-  color: #0f0;
-}
-
-.sub-text {
-  margin-left: 1em;
-  color: #ccc;
-  font-size: 1em;
-  text-indent: 0;
-}
-
-/* =========================
-   程式碼樣式
-========================= */
-code {
-  background-color: #111;
-  color: #0f0;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-family: Consolas, monospace;
-}
-
-pre {
-  background-color: #111;
-  color: #0f0;
-  padding: 16px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 0.95em;
-  margin: 10px 0 20px;
-  border: 1px solid #0f0;
-}
-/* =========================
-   工程詞彙導覽卡片的主體樣式
-========================= */
-.term-card {
-  display: block; /* 讓整個卡片區塊可點擊（a 標籤變成區塊元素） */
-  width: 200px; /* 固定卡片寬度，方便排版一致性 */
-  padding: 20px; /* 內部留白，讓文字不貼邊 */
-  margin: 20px; /* 外部留白，讓卡片之間有間距 */
-  background-color: #111; /* 深色背景，符合整體暗色主題 */
-  border: 2px solid #0f0; /* 螢光綠邊框，強調科技感與互動性 */
-  border-radius: 12px; /* 圓角設計，讓卡片更柔和不生硬 */
-  text-align: left; /* 文字靠左對齊，提升可讀性 */
-  text-decoration: none; /* 移除 a 標籤預設底線 */
-  transition: transform 0.3s ease, box-shadow 0.3s ease; /* hover 動畫平滑過渡 */
-  animation: fadeIn 1s ease-out; /* 進場動畫，讓卡片逐一淡入 */
-}
-/* =========================
- 滑鼠懸停時的互動效果
-========================= */
-
-.term-card:hover {
-  transform: scale(1.05); /* 微放大卡片，提供視覺回饋 */
-  box-shadow: 0 0 12px rgba(0, 255, 0, 0.6); /* 螢光綠外光暈，強化互動感 */
-}
-/* =========================
- 詞彙標題樣式
-========================= */
-.term-card .main-text {
-  font-size: 1.4em; /* 放大主標題字體 */
-  color: #0f0; /* 使用螢光綠，與主題一致 */
-  margin-bottom: 8px; /* 與副標題之間留點空隙 */
-}
-/* =========================
-詞彙簡介樣式
-========================= */
-.term-card .sub-text {
-  font-size: 1em; /* 一般大小字體，作為補充說明 */
-  color: #ccc; /* 淺灰色，與主標題形成對比但仍清晰可讀 */
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* =========================
-   表格樣式
-========================= */
-table {
-  width: 100%;
-  max-width: 800px;
-  margin: 30px auto;
-  border-collapse: collapse;
-  animation: fadeIn 1.5s ease-out;
-}
-
-th, td {
-  border: 1px solid #ccc;
-  padding: 12px;
-  text-align: left;
-  font-size: 1em;
-}
-
-th {
-  background-color: #222;
-  color: #0f0;
-  font-weight: bold;
-}
-
-td {
-  background-color: #111;
-  color: #eee;
-}
-
-/* =========================
-   按鈕樣式
-========================= */
-.copy-btn, .back-button {
-  display: inline-block;
-  background-color: #0f0;
-  color: #000;
-  border: none;
-  padding: 8px 16px;
-  font-size: 0.9em;
-  font-weight: bold;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 8px rgba(0, 255, 0, 0.4);
-  animation: fadeIn 1s ease-out;
-  text-decoration: none;
-  font-family: "Comic Sans MS", "DFKai-SB", cursive;
-}
-
-.copy-btn:hover, .back-button:hover,
-.copy-btn.copied {
-  background-color: #00ff88;
-  box-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
-  transform: scale(1.05);
-}
-
-/* =========================
-   影片區塊
-========================= */
-.video-box {
-  width: 80%;
-  max-width: 640px;
-  margin: 30px auto;
-  border: 2px solid #0f0;
-  border-radius: 12px;
-  padding: 10px;
-  background-color: #111;
-}
-
-video {
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-
-.video-title {
-  font-size: 1.6em;
-  color: #0f0;
-  margin-bottom: 12px;
-  animation: fadeIn 1s ease-out;
-}
-
-/* =========================
-   展開區塊與箭頭動畫
-========================= */
-section h2 {
-  font-size: 1.8em;
-  max-width: 800px;
-  text-align: left;
-  padding-left: 20px;
-  cursor: pointer;
-}
-
+section > h2:hover { border-color: var(--border-neon); background:#111; }
+.arrow { display:inline-block; transition: transform .25s ease; color: var(--accent); }
+.expanded .arrow { transform: rotate(90deg); }
 .api-section {
-  text-align: left;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-  background-color: #111;
-  border: 2px solid #0f0;
-  border-radius: 12px;
-  color: #ccc;
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  opacity: 0;
-  transform: translateY(20px);
+  border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  padding: 4px 18px 16px; color: var(--text);
+  overflow: hidden; transition: opacity .35s ease, max-height .35s ease;
+}
+section.expanded .api-section { opacity: 1; }
+section.collapsed .api-section { display: none; }
+.api-section h3 { color: var(--gold); }
+
+/* ---------- 程式碼 ---------- */
+code {
+  background: #0c120c; color: var(--accent-2);
+  padding: 2px 6px; border-radius: 5px; font-family: var(--mono); font-size: .92em;
+}
+pre {
+  position: relative; background: #0b0f0b; color: #d7ffe6;
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm); padding: 16px 16px; overflow-x: auto;
+  font-family: var(--mono); font-size: .9rem; line-height: 1.6; margin: 10px 0 18px;
+}
+pre code { background: none; padding: 0; color: inherit; }
+
+/* 複製程式碼鈕（index.js 動態插入在 pre 前面；此處定位到右上角） */
+.copy-btn {
+  position: absolute; right: 10px; top: -14px;
+  background: var(--accent); color:#06210f; border:none; font-weight:700;
+  padding: 5px 12px; font-size:.78rem; border-radius: 999px; cursor:pointer;
+  box-shadow: var(--glow); transition: filter .2s, transform .2s;
+}
+.copy-btn:hover, .copy-btn.copied { filter: brightness(1.1); transform: translateY(-1px); }
+/* 讓按鈕能貼齊各自的 pre：包一層相對定位 */
+.code-wrap { position: relative; }
+
+/* ---------- 表格 ---------- */
+table { width: 100%; max-width: var(--maxw); margin: 18px 0; border-collapse: collapse; font-size: .95rem; }
+th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+th { background: #10180f; color: var(--accent); }
+td { background: var(--card-2); color: var(--text); }
+tr:hover td { background:#101810; }
+
+/* ---------- 工程詞彙卡片（.term-card） ---------- */
+.content-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.term-card {
+  display: block; width: 220px; padding: 18px;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.term-card:hover { transform: translateY(-4px); border-color: var(--border-neon); box-shadow: var(--glow); }
+.term-card .main-text { color: var(--accent); font-size: 1.2rem; }
+
+/* ---------- 圖片 / 教學截圖（含點擊放大 lightbox，見 index.js） ---------- */
+figure.shot { margin: 18px 0; }
+figure.shot img, .note-img {
+  max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  cursor: zoom-in; display:block; background:#000;
+}
+figure.shot figcaption { color: var(--text-dim); font-size: .9rem; margin-top: 6px; }
+.step-list { counter-reset: step; list-style: none; padding: 0; }
+.step-list > li { counter-increment: step; margin: 20px 0; padding-left: 44px; position: relative; }
+.step-list > li::before {
+  content: counter(step); position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color:#06210f; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+}
+/* lightbox 遮罩 */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display:none;
+  align-items:center; justify-content:center; background: rgba(0,0,0,.9);
+  padding: 24px; cursor: zoom-out;
+}
+.lightbox.open { display:flex; }
+.lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 8px; box-shadow: var(--shadow); }
+
+/* ---------- 影片區 ---------- */
+.video-box { max-width: 720px; margin: 24px 0; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; background: var(--card); }
+.video-box video { width: 100%; border-radius: var(--radius-sm); }
+
+/* ---------- 回頂端鈕 ---------- */
+#toTop {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-neon);
+  background: var(--card); color: var(--accent); font-size: 1.2rem; cursor: pointer;
+  display: none; align-items: center; justify-content: center; box-shadow: var(--shadow);
+}
+#toTop.show { display: flex; }
+
+/* ---------- 色彩標籤（相容舊 class） ---------- */
+.red { color: var(--danger); }
+.green { color: var(--accent); }
+.blue { color: var(--blue); }
+
+/* ---------- 頁尾 ---------- */
+.site-footer { text-align:center; color: var(--text-dim); font-size:.85rem; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); }
+
+/* ---------- 進入動畫 ---------- */
+@keyframes fadeUp { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
+.reveal { animation: fadeUp .5s ease both; }
+
+/* ---------- 響應式（手機） ---------- */
+@media (max-width: 640px) {
+  body { padding-bottom: 72px; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+  .term-card { width: 100%; }
+  h1, .title { text-align: center; }
+}
+@media (max-width: 420px) {
+  .card-grid { grid-template-columns: 1fr; }
 }
 
-section.expanded .api-section {
-  opacity: 1;
-  transform: translateY(0);
-  animation: fadeIn 0.6s ease-out;
+/* 尊重使用者「減少動態」偏好：關閉動畫 */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-
-section.collapsed .api-section {
-  display: none;
-}
-
-.api-section h3 {
-  color: #d4af37;
-  font-size: 1.4em;
-  margin-top: 20px;
-  margin-bottom: 8px;
-}
-
-.arrow {
-  display: inline-block;
-  margin-right: 8px;
-  transition: transform 0.3s ease;
-}
-
-.collapsed .arrow {
-  transform: rotate(0deg);
-}
-
-.expanded .arrow {
-  transform: rotate(90deg);
-}
-
-/* =========================
-   色彩標籤
-========================= */
-.red { color: #f00; animation-delay: 0.5s; }
-.green { color: #0a0; animation-delay: 0.8s; }
-.blue { color: #00f; animation-delay: 1.1s; }
-
-/* =========================
-   結構排版
-========================= */
-.content-wrapper {
-  max-width: 900px;
-  margin: 0 auto;
-  text-align: left;
-}
-
-.content-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 40px;
-  margin-top: 30px;
-  flex-wrap: wrap;
-}
-
-.left-column {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.right-column {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 120px;
-  height: 120px;
-}
-
-/* =========================
-   幾何與動畫元件
-========================= */
-.divider {
-  width: 4px;
-  height: 120px;
-  background-color: purple;
-  border-radius: 2px;
-  animation: fadeInBody 1s ease-in;
-}
-
-.orbit-wrapper {
-  position: relative;
-  width: 120px;
-  height: 120px;
-}
-
-.triangle {
-  position: absolute;
-  top: 10px;
-  left: 0; right: 0;
-  margin: auto;
-  width: 0;
-  height: 0;
-  border-left: 60px solid transparent;
-  border-right: 60px solid transparent;
-  border-bottom: 100px solid #ffcc00;
-  animation: popIn 0.8s ease-out;
-}
-
-.orbit-dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 12px;
-  height: 12px;
-  background-color: #fff;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  animation: infinityLoop 4s linear infinite;
-  box-shadow: 0 0 12px 4px rgba(255, 255, 150, 0.6);
-  filter: brightness(1.2);
-}
-
-.orbit-dot::before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-color: #fff;
-  border-radius: 50%;
-  opacity: 0.4;
-  filter: blur(6px);
-  transform: scale(1.5);
-}
-
-/* =========================
-   進度條樣式
-========================= */
-.progress-label {
-  color: #fff;
-  font-size: 1.2em;
-  margin-bottom: 8px;
-  font-family: "Comic Sans MS", "DFKai-SB", cursive;
-}
-
-.progress-container {
-  width: 80%;
-  height: 20px;
-  background-color: #333;
-  border-radius: 10px;
-  margin: 20px auto 0;
-  overflow: hidden;
-  border: 2px solid #fff;
-  position: relative;
-}
-
-.progress-bar {
-  height: 100%;
-  width: 0%;
-  background: repeating-linear-gradient(
-    45deg,
-    red 0px,
-    orange 20px,
-    yellow 40px,
-    green 60px,
-    blue 80px,
-    indigo 100px,
-    violet 120px
-  );
-  background-size: 200% 100%;
-  animation: fillRainbow 3s linear forwards;
-}
-
-.progress-bar.spin {
-  animation: spinGradient 1s linear infinite;
-}
-/* 自動呼吸燈橘色按鈕 */
-.back-button.glow-orange {
-  background-color: #ffa500;
-  color: #000;
-  font-size: 1em;
-  padding: 12px 24px;
-  border-radius: 10px;
-  font-weight: bold;
-  text-decoration: none;
-  display: inline-block;
-  box-shadow: 0 0 12px rgba(255, 165, 0, 0.6);
-  animation: breatheOrange 2.5s ease-in-out infinite;
-  font-family: "Segoe UI", sans-serif;
-  transition: transform 0.3s ease;
-}
-
-/* 呼吸燈動畫：大小與橘色光暈漸變 */
-@keyframes breatheOrange {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 8px rgba(255, 165, 0, 0.4);
-    background-color: #ffa500;
-  }
-  50% {
-    transform: scale(1.08);
-    box-shadow: 0 0 20px rgba(255, 140, 0, 0.8);
-    background-color: #ff8c00;
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 8px rgba(255, 165, 0, 0.4);
-    background-color: #ffa500;
-  }
-}
-
-/* =========================
-   動畫定義
-========================= */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes popIn {
-  0% { transform: scale(0.5); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes fadeInUp {
-  0% { transform: translateY(20px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes fadeInBody {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fillRainbow {
-  from { width: 0%; }
-  to { width: 100%; }
-}
-
-@keyframes spinGradient {
-  0% { background-position: 0% 0%; }
-  100% { background-position: 100% 0%; }
-}
-
-@keyframes orbitAround {
-  0%   { transform: rotate(0deg) translateX(60px) rotate(0deg); }
-  100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
-}
-
-@keyframes infinityLoop {
-  0%   { transform: translate(-50%, -50%) translateX(0px) translateY(0px); }
-  12.5%{ transform: translate(-50%, -50%) translateX(30px) translateY(-30px); }
-  25%  { transform: translate(-50%, -50%) translateX(60px) translateY(0px); }
-  37.5%{ transform: translate(-50%, -50%) translateX(30px) translateY(30px); }
-  50%  { transform: translate(-50%, -50%) translateX(0px) translateY(0px); }
-  62.5%{ transform: translate(-50%, -50%) translateX(-30px) translateY(-30px); }
-  75%  { transform: translate(-50%, -50%) translateX(-60px) translateY(0px); }
-  87.5%{ transform: translate(-50%, -50%) translateX(-30px) translateY(30px); }
-  100% { transform: translate(-50%, -50%) translateX(0px) translateY(0px); }
-}
-
-
-
-
-

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A3200 建機 / 韌體燒錄 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🔧 A3200 建機 / 韌體燒錄</h1>
+  <p>A3200 平台建機與韌體燒錄的圖解步驟：從 Configuration Manager 設軸、Firmware Loader 燒錄，到 Motion Composer 驗證連線。</p>
+  <section>
+    <h2><span class="arrow">▶</span> A3200 Configuration Manager</h2>
+    <div class="api-section">
+      <p>用 Configuration Manager 檢視軸卡與驅動器的對應、處理軸編號衝突後連線。</p>
+      <ol class="step-list">
+    <li>
+      <p>（見下圖）</p>
+      <figure class="shot"><img src="image/a3200/a3200_01.png" alt="a3200_01.png"></figure>
+    </li>
+    <li>
+      <p>從這裡進去可以看到軸卡連到的驅動器</p>
+      <figure class="shot"><img src="image/a3200/a3200_02.png" alt="從這裡進去可以看到軸卡連到的驅動器"><figcaption>從這裡進去可以看到軸卡連到的驅動器</figcaption></figure>
+    </li>
+    <li>
+      <p>紅色代表軸編號有衝突，給他改到沒衝突</p>
+      <figure class="shot"><img src="image/a3200/a3200_03.png" alt="紅色代表軸編號有衝突，給他改到沒衝突"><figcaption>紅色代表軸編號有衝突，給他改到沒衝突</figcaption></figure>
+    </li>
+    <li>
+      <p>軸編號設定完案連線</p>
+      <figure class="shot"><img src="image/a3200/a3200_04.png" alt="軸編號設定完案連線"><figcaption>軸編號設定完案連線</figcaption></figure>
+    </li>
+    <li>
+      <p>設定完畢之後開啟A3200 Motion Composer</p>
+      <figure class="shot"><img src="image/a3200/a3200_05.png" alt="設定完畢之後開啟A3200 Motion Composer"><figcaption>設定完畢之後開啟A3200 Motion Composer</figcaption></figure>
+    </li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> A3200 Firmware Loader</h2>
+    <div class="api-section">
+      <p>用 Firmware Loader 燒錄驅動器韌體；燒錄前要先把其他軟體對驅動器的連線全部斷開。</p>
+      <ol class="step-list">
+    <li>
+      <p>（見下圖）</p>
+      <figure class="shot"><img src="image/a3200/a3200_06.png" alt="a3200_06.png"></figure>
+    </li>
+    <li>
+      <p>如果A3200 Configuration Manager或A3200 A3200 Motion Composer還連著驅動器或跳錯誤，要斷開驅動器的所有連接軟體讓給A3200 Firmware Loader</p>
+      <figure class="shot"><img src="image/a3200/a3200_07.png" alt="如果A3200 Configuration Manager或A3200 A3200 Motion Composer還連著驅動器或跳錯誤，要斷開驅動器的所有連接軟體讓給A3200 Firmware Loader"><figcaption>如果A3200 Configuration Manager或A3200 A3200 Motion Composer還連著驅動器或跳錯誤，要斷開驅動器的所有連接軟體讓給A3200 Firmware Loader</figcaption></figure>
+    </li>
+    <li>
+      <p>選擇完檔案後按下Program</p>
+      <figure class="shot"><img src="image/a3200/a3200_08.png" alt="選擇完檔案後按下Program"><figcaption>選擇完檔案後按下Program</figcaption></figure>
+    </li>
+    <li>
+      <p>是</p>
+      <figure class="shot"><img src="image/a3200/a3200_09.png" alt="是"><figcaption>是</figcaption></figure>
+    </li>
+    <li>
+      <p>燒錄中長這樣</p>
+      <figure class="shot"><img src="image/a3200/a3200_10.png" alt="燒錄中長這樣"><figcaption>燒錄中長這樣</figcaption></figure>
+    </li>
+    <li>
+      <p>燒錄成功長這樣</p>
+      <figure class="shot"><img src="image/a3200/a3200_11.png" alt="燒錄成功長這樣"><figcaption>燒錄成功長這樣</figcaption></figure>
+    </li>
+    <li>
+      <p>完成後按下Exit會自動斷開連線</p>
+      <figure class="shot"><img src="image/a3200/a3200_12.png" alt="完成後按下Exit會自動斷開連線"><figcaption>完成後按下Exit會自動斷開連線</figcaption></figure>
+    </li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <h2><span class="arrow">▶</span> A3200 Motion Composer</h2>
+    <div class="api-section">
+      <p>用 Motion Composer 確認連線成功（軸位置數值會跟著變動）。</p>
+      <ol class="step-list">
+    <li>
+      <p>連線成功可以看到軸位置數值會變動，以連線完成</p>
+      <figure class="shot"><img src="image/a3200/a3200_13.png" alt="連線成功可以看到軸位置數值會變動，以連線完成"><figcaption>連線成功可以看到軸位置數值會變動，以連線完成</figcaption></figure>
+    </li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

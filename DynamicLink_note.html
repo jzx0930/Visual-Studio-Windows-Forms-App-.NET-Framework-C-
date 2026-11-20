@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>動態連結 / 動態載入 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🔗 動態連結 / 動態載入</h1>
+  <p>動態連結庫（DLL）讓不同程式共用同一組功能；在 C# 可透過 <code>DllImport</code> 呼叫 Windows API。</p>
+
+  <!-- 第一節：DLL 基本概念，預設展開 -->
+  <section>
+    <h2><span class="arrow">▶</span> 什麼是 DLL</h2>
+    <div class="api-section">
+      <h3>📌 動態連結庫概述</h3>
+      <p>動態連結庫（Dynamic Link Library，簡稱 DLL）是 Windows 作業系統中常用的程式庫，它可以讓不同的程式共用相同的一組功能或程式碼，而不必將它們直接編入程式的執行檔（EXE）內。這樣的設計有助於減少程式大小、提高系統效能，並允許程式在執行時載入外部功能。</p>
+
+      <h3>📌 DllImport 的黏著規則</h3>
+      <p>在 C# 中，<code>DllImport</code> 屬性會直接作用在其下一行的函式宣告上，也就是說每個 <code>DllImport</code> 都「黏」在它後面的那個函式上。</p>
+    </div>
+  </section>
+
+  <!-- 第二節：DLL 的主要特點 -->
+  <section>
+    <h2><span class="arrow">▶</span> DLL 的主要特點</h2>
+    <div class="api-section">
+      <h3>📌 四大優點</h3>
+      <ul>
+        <li><strong>程式碼共用：</strong>DLL 檔案可以被多個不同的應用程式使用，避免重複儲存相同的程式碼，從而節省系統資源。</li>
+        <li><strong>延遲載入（Lazy Loading）：</strong>程式可以在需要時才載入 DLL，而不是啟動時就載入所有功能，可提高載入速度並節省記憶體。</li>
+        <li><strong>版本管理與更新：</strong>程式可依賴外部 DLL 而不必修改核心程式碼。例如 Microsoft 更新 <code>kernel32.dll</code> 等函式庫時，所有使用它的程式都能即時獲得更新，無需重新編譯。</li>
+        <li><strong>跨語言支援：</strong>C# 程式可透過 <code>DllImport</code> 調用 C/C++ 編寫的函式，擴展應用程式功能，甚至整合低階系統 API。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第三節：在 C# 中使用 DLL -->
+  <section>
+    <h2><span class="arrow">▶</span> 在 C# 中使用 DLL</h2>
+    <div class="api-section">
+      <h3>📌 DllImport 範例</h3>
+      <p>使用 <code>DllImport</code> 載入並使用動態連結庫中的函數，例如讀寫 INI 配置檔案：</p>
+      <pre><code>using System.Runtime.InteropServices; // 引入 DllImport 所需的命名空間
+
+[DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+private static extern int GetPrivateProfileString(string section, string key, string def, StringBuilder retVal, int size, string filePath);
+
+[DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+private static extern long WritePrivateProfileString(string section, string key, string val, string filePath);</code></pre>
+      <p>這樣就可以在 C# 裡使用 Windows API 來讀取和寫入 INI 配置檔案，而不需要自己手動實作這些功能。</p>
+
+      <h3>📌 常見的 Windows 系統 DLL</h3>
+      <table>
+        <thead>
+          <tr><th>DLL</th><th>功能</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>kernel32.dll</td><td>核心系統 API，如記憶體管理、檔案操作</td></tr>
+          <tr><td>user32.dll</td><td>視窗管理與 UI 操作</td></tr>
+          <tr><td>gdi32.dll</td><td>圖形繪製函式庫</td></tr>
+          <tr><td>advapi32.dll</td><td>進階系統服務，如註冊表存取</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第四節：系統 DLL 為何不需下載 -->
+  <section>
+    <h2><span class="arrow">▶</span> 系統 DLL 為何不需下載</h2>
+    <div class="api-section">
+      <h3>📌 原因</h3>
+      <ul>
+        <li><strong>Windows 核心組件：</strong><code>kernel32.dll</code> 是 Windows 作業系統的一部分，包含記憶體管理、檔案操作、系統資源管理等底層 API。</li>
+        <li><strong>自動載入：</strong>當你在 C# 使用 <code>DllImport("kernel32.dll")</code> 時，系統會自動從 Windows 的 System32 目錄載入該 DLL，無需手動安裝或下載。</li>
+        <li><strong>適用於所有 Windows 版本：</strong>幾乎所有 Windows 版本（Windows 7、8、10、11）都內建這些核心 DLL，確保應用程式能正常運行。</li>
+      </ul>
+
+      <h3>📌 如何檢查 DLL 是否存在</h3>
+      <p>你可以在 <code>C:\Windows\System32</code> 目錄下找到 <code>kernel32.dll</code>，確認它已安裝在系統中。若程式運行時出現「找不到 DLL」的錯誤，通常是：</p>
+      <ul>
+        <li><strong>系統 DLL 損壞：</strong>可使用 Windows 修復工具（如 <code>sfc /scannow</code>）修復。</li>
+        <li><strong>錯誤的 DLL 名稱：</strong>確保程式引用的是正確的函數名稱和 DLL。</li>
+        <li><strong>非 Windows 環境：</strong>若在 Linux、Mac 上運行，則 <code>kernel32.dll</code> 可能不存在，需使用其他替代 API。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

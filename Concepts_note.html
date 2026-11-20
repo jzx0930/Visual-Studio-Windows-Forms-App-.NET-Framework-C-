@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# 綜合觀念 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">💡 C# 綜合觀念</h1>
+  <p>加工機台的操作觀念筆記：原點用途、JOG／增量／絕對三種移動模式，以及機械原點與加工原點的差異。</p>
+
+  <!-- 第一節：原點的功能，預設展開 -->
+  <section>
+    <h2><span class="arrow">▶</span> 原點的功能</h2>
+    <div class="api-section">
+      <h3>📌 用途</h3>
+      <p>原點的功能可以依據原點上下左右的移動去加工，也可以在停電後作為復位的依據。</p>
+    </div>
+  </section>
+
+  <!-- 第二節：三種移動模式 -->
+  <section>
+    <h2><span class="arrow">▶</span> 三種移動模式</h2>
+    <div class="api-section">
+      <h3>📌 JOG 模式</h3>
+      <p>按住軸方向後會持續以所設定之速度移動，鬆開後停止。</p>
+
+      <h3>📌 增量模式</h3>
+      <p>按一次軸方向會依據所設定之距離移動。</p>
+
+      <h3>📌 絕對模式</h3>
+      <p>若目前 X 軸位置在 -200，所設定的距離為 100：</p>
+      <ul>
+        <li>按下 <strong>X-</strong>，X 軸會運動到 -100 的位置（移動行程為 100 mm）。</li>
+        <li>按下 <strong>X+</strong>，X 軸會運動到 100 的位置（移動行程為 300 mm）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第三節：馬達轉向 -->
+  <section>
+    <h2><span class="arrow">▶</span> 馬達轉向</h2>
+    <div class="api-section">
+      <h3>📌 轉向與極限無關</h3>
+      <p>馬達轉向與正負極限無關，都視機台安裝而定。有可能逆時針轉是往負極限走，也可能往正極限走。</p>
+    </div>
+  </section>
+
+  <!-- 第四節：機械原點 vs 加工原點 -->
+  <section>
+    <h2><span class="arrow">▶</span> 機械原點 vs 加工原點</h2>
+    <div class="api-section">
+      <h3>📌 兩者是不同的</h3>
+      <ul>
+        <li><strong>機械原點：</strong>斷電通電後馬達不知道自己在哪裡，所以要回 HOME（機器原點）進行歸零。</li>
+        <li><strong>加工原點：</strong>每次加工所定的原點，依據此點進行加工。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

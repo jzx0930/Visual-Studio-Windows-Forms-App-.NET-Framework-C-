@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>建立 DLL · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<!-- 頂部返回列 -->
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🏗️ 建立 DLL</h1>
+  <p>在 Visual Studio 中以「類別庫」方式建立 DLL 模組，建置後即可複製出去給其他專案使用。</p>
+
+  <!-- 建立類別庫專案 -->
+  <section>
+    <h2><span class="arrow">▶</span> 建立類別庫專案</h2>
+    <div class="api-section">
+      <p>新增專案時搜尋「類別」(Class Library)，選擇該範本後進入下一步。</p>
+      <figure class="shot"><img src="image/pptx/createdll/createdll_01.png" alt="建立 DLL 模組化方法"><figcaption>建立 DLL 模組化方法</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/createdll/createdll_02.png" alt="新增專案"><figcaption>新增專案</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/createdll/createdll_03.png" alt="搜尋類別、選擇此項、下一步"><figcaption>1. 搜尋「類別」 2. 選擇此項 3. 下一步</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 設定命名空間 -->
+  <section>
+    <h2><span class="arrow">▶</span> 設定命名空間</h2>
+    <div class="api-section">
+      <p>輸入命名空間（專案）名稱並完成設定。</p>
+      <figure class="shot"><img src="image/pptx/createdll/createdll_04.png" alt="命名空間名稱、設定"><figcaption>1. 命名空間名稱 2. 設定</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/createdll/createdll_05.png" alt="撰寫類別內容"><figcaption>撰寫類別內容</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 建置並取得 DLL -->
+  <section>
+    <h2><span class="arrow">▶</span> 建置並取得 DLL</h2>
+    <div class="api-section">
+      <p>此時尚未建置；建置後即會產生 DLL，直接複製出去給其他專案引用即可。</p>
+      <figure class="shot"><img src="image/pptx/createdll/createdll_06.png" alt="尚未建置，建置後產生 DLL 即可複製出去用"><figcaption>還未建置；建置後產生 DLL，複製出去用即可</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/createdll/createdll_07.png" alt="執行建置"><figcaption>執行建置</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/createdll/createdll_08.png" alt="產生的 DLL 檔案"><figcaption>於輸出資料夾取得產生的 DLL</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/createdll/createdll_09.png" alt="複製 DLL 供其他專案使用"><figcaption>將 DLL 複製出去供其他專案引用</figcaption></figure>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

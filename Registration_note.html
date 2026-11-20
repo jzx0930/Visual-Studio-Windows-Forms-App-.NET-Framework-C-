@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>註冊（事件/委派） · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">📝 註冊（事件/委派）</h1>
+  <p>註冊事件是在建立「訂閱-通知機制」，事件發生時主動通知所有已註冊的處理程序，背後由委派（Delegate）實現。</p>
+
+  <!-- 第一節：註冊事件的意義，預設展開 -->
+  <section>
+    <h2><span class="arrow">▶</span> 註冊事件的意義</h2>
+    <div class="api-section">
+      <h3>📌 概念</h3>
+      <p>註冊事件的功能是在建立一種「訂閱-通知機制」，讓當特定事件發生時，系統能主動通知所有已註冊的事件處理程序（也就是訂閱者），並執行相關的邏輯。</p>
+
+      <h3>📌 三大好處</h3>
+      <ul>
+        <li><strong>解耦程式碼：</strong>事件的註冊讓邏輯處理的部分和事件的發生源分開。事件提供觸發點，處理程序提供具體行為，兩者獨立，降低系統耦合度。例如：診斷系統可以觸發封包到達事件，但不需要直接知道封包該如何處理，處理責任在已註冊的處理程序。</li>
+        <li><strong>動態擴展性：</strong>註冊機制允許在執行期新增或移除事件處理程序，提高系統靈活性，適合大型應用程式中不同模組之間的動態交互。</li>
+        <li><strong>多重處理程序：</strong>一個事件可以同時註冊多個處理程序，事件發生時所有註冊的處理程序會依次執行，是一種「廣播通知」的方式，適合需要多重回應的情境。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第二節：事件註冊的運作原理 -->
+  <section>
+    <h2><span class="arrow">▶</span> 事件註冊的運作原理</h2>
+    <div class="api-section">
+      <h3>📌 使用 += 掛接處理程序</h3>
+      <p>當使用 <code>+=</code> 註冊事件時，實際上是將處理程序「掛接」到事件上：</p>
+      <pre><code>example.SomethingHappened += Example_SomethingHappened;</code></pre>
+      <ul>
+        <li><strong>某事件（SomethingHappened）：</strong>當這個事件被觸發時，會執行 <code>Example_SomethingHappened</code> 方法。</li>
+        <li><strong>附加到事件的邏輯：</strong>使用 <code>+=</code> 是將處理程序加入到事件的呼叫清單中，清單中可以有一個或多個方法。</li>
+      </ul>
+
+      <h3>📌 背後的委派模式</h3>
+      <ul>
+        <li>委派（Delegate）是一種參考方法的類型，因此事件本質上就是委派的一種特殊形式。</li>
+        <li>系統將處理程序的地址（方法）存儲在內部，並在事件觸發時，依序執行所有註冊的方法。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第三節：完整範例 -->
+  <section>
+    <h2><span class="arrow">▶</span> 完整範例</h2>
+    <div class="api-section">
+      <h3>📌 1. 定義事件與處理程序</h3>
+      <pre><code>public class Example
+{
+    // 定義一個事件
+    public event EventHandler SomethingHappened;
+
+    // 觸發事件的方法
+    public void TriggerEvent()
+    {
+        // 當事件不為空時，呼叫它
+        SomethingHappened?.Invoke(this, EventArgs.Empty);
+    }
+}</code></pre>
+
+      <h3>📌 2. 註冊事件</h3>
+      <pre><code>class Program
+{
+    static void Main(string[] args)
+    {
+        // 建立 Example 類別的實例
+        Example example = new Example();
+
+        // 使用 += 註冊事件處理程序
+        example.SomethingHappened += Example_SomethingHappened;
+
+        // 觸發事件
+        example.TriggerEvent();
+    }
+
+    // 定義事件處理程序
+    private static void Example_SomethingHappened(object sender, EventArgs e)
+    {
+        Console.WriteLine("事件觸發了！");
+    }
+}</code></pre>
+
+      <h3>📌 運行結果</h3>
+      <p>當 <code>example.TriggerEvent()</code> 被呼叫時，事件 <code>SomethingHappened</code> 會被觸發，已註冊的處理程序 <code>Example_SomethingHappened</code> 就會執行，程式輸出：</p>
+      <pre><code>事件觸發了！</code></pre>
+      <p>這展示了 <code>+=</code> 的基本用途，讓你可以將邏輯綁定到特定事件，並在事件發生時自動執行處理邏輯。</p>
+    </div>
+  </section>
+
+  <!-- 第四節：應用場景 -->
+  <section>
+    <h2><span class="arrow">▶</span> 應用場景</h2>
+    <div class="api-section">
+      <h3>📌 常見用途</h3>
+      <ul>
+        <li><strong>即時通知：</strong>當有新診斷封包到達時，可以自動解析並記錄。</li>
+        <li><strong>使用者操作反應：</strong>當按下按鈕時執行相關行為。</li>
+        <li><strong>監控系統：</strong>當特定條件滿足（如溫度超標或網路斷開），觸發警告事件。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

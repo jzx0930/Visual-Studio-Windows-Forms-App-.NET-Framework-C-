@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同命名空間拆多個 CS 檔 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<!-- 頂部返回列 -->
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🧩 同命名空間拆多個 CS 檔</h1>
+  <p>用 partial class 把同一個類別（例如 MainForm）拆成多個 .cs 檔案，讓功能分檔管理。</p>
+
+  <!-- 建立 partial 檔 -->
+  <section>
+    <h2><span class="arrow">▶</span> 建立 partial 類別檔</h2>
+    <div class="api-section">
+      <p>為同一類別建立額外的 partial 檔案，建立後儲存 VS 並關閉。</p>
+      <figure class="shot"><img src="image/pptx/partialcs/partialcs_01.png" alt="建立 partial 類別檔"><figcaption>建立 partial 類別檔</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/partialcs/partialcs_02.png" alt="撰寫 partial 類別"><figcaption>撰寫 partial 類別內容</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/partialcs/partialcs_03.png" alt="建立後長這樣，儲存 VS 並關閉 VS"><figcaption>建立後長這樣，儲存 VS 並關閉 VS</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 編輯 csproj -->
+  <section>
+    <h2><span class="arrow">▶</span> 編輯 .csproj 的檔案相依</h2>
+    <div class="api-section">
+      <p>到專案資料夾內找到專案的 <code>.csproj</code> 檔，點擊右鍵選擇以記事本開啟。</p>
+      <figure class="shot"><img src="image/pptx/partialcs/partialcs_04.png" alt="找到 .csproj 檔，右鍵用記事本開啟"><figcaption>到專案資料夾找到 .csproj，右鍵用記事本開啟</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/partialcs/partialcs_05.png" alt="檢視 csproj 內容"><figcaption>檢視 .csproj 內容</figcaption></figure>
+      <figure class="shot"><img src="image/pptx/partialcs/partialcs_06.png" alt="將引用設定貼到對應檔案下"><figcaption>將 MainForm.AutoProcess.cs 的引用貼到 MainForm.Operation.cs</figcaption></figure>
+      <p>在 .csproj 中將 <code>MainForm.AutoProcess.cs</code> 的 <code>DependentUpon</code> 引用貼到 <code>MainForm.Operation.cs</code>，讓多個分檔都歸屬於同一個 MainForm 下。</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

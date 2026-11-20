@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# 關鍵字 · 工作筆記</title><link rel="stylesheet" href="index.css"><script defer src="index.js"></script>
+</head><body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🔑 C# 關鍵字</h1>
+  <p>C# 有許多關鍵字用來定義語法、控制流程、管理存取範圍等。以下依功能分類整理並比較其用途與特性。</p>
+
+  <!-- 第一節：分類總表 -->
+  <section><h2><span class="arrow">▶</span> 關鍵字分類總表</h2>
+    <div class="api-section"><h3>📌 1. 存取修飾符（定義存取範圍）</h3>
+      <table>
+        <thead><tr><th>關鍵字</th><th>用途</th><th>特性</th></tr></thead>
+        <tbody>
+          <tr><td>public</td><td>可被所有外部存取</td><td>最常用於類別的外部介面</td></tr>
+          <tr><td>private</td><td>僅能在類別內部存取</td><td>保持高封裝性</td></tr>
+          <tr><td>protected</td><td>可被同類別或子類存取</td><td>用於支援繼承的設計</td></tr>
+          <tr><td>internal</td><td>僅能在同一命名空間內存取</td><td>適合程式庫封裝但共享</td></tr>
+        </tbody>
+      </table>
+      <h3>📌 2. 類型關鍵字（定義型別）</h3>
+      <table>
+        <thead><tr><th>關鍵字</th><th>用途</th><th>特性</th></tr></thead>
+        <tbody>
+          <tr><td>class</td><td>定義一個類別</td><td>用於封裝行為和狀態</td></tr>
+          <tr><td>struct</td><td>定義結構體</td><td>輕量級型別，常用於小型資料組</td></tr>
+          <tr><td>enum</td><td>定義枚舉類型</td><td>表示固定選項的集合</td></tr>
+          <tr><td>interface</td><td>定義介面</td><td>約束類別實現特定功能</td></tr>
+        </tbody>
+      </table>
+      <h3>📌 3. 流程控制關鍵字</h3>
+      <table>
+        <thead><tr><th>關鍵字</th><th>用途</th><th>特性</th></tr></thead>
+        <tbody>
+          <tr><td>if, else</td><td>條件分支</td><td>判斷與執行不同邏輯</td></tr>
+          <tr><td>switch</td><td>多分支條件</td><td>高效的多條件分支</td></tr>
+          <tr><td>for</td><td>迴圈</td><td>適用於固定次數的迴圈</td></tr>
+          <tr><td>while</td><td>迴圈</td><td>適用於條件控制的迴圈</td></tr>
+          <tr><td>do</td><td>至少執行一次的迴圈</td><td>與 while 相似，條件後判定</td></tr>
+          <tr><td>break</td><td>結束迴圈或 switch</td><td>強制跳出循環或分支</td></tr>
+          <tr><td>continue</td><td>跳到迴圈的下一次執行</td><td>忽略當前迴圈的剩餘部分</td></tr>
+        </tbody>
+      </table>
+      <h3>📌 4. 存儲修飾符</h3>
+      <table>
+        <thead><tr><th>關鍵字</th><th>用途</th><th>特性</th></tr></thead>
+        <tbody>
+          <tr><td>static</td><td>靜態成員</td><td>與類別本身相關，不依賴於實例</td></tr>
+          <tr><td>const</td><td>常數</td><td>定義不可修改的常量</td></tr>
+          <tr><td>readonly</td><td>僅可在建構函式初始化</td><td>表示不可更改的狀態</td></tr>
+          <tr><td>volatile</td><td>保證多執行緒的可見性</td><td>常用於多執行緒的程式</td></tr>
+        </tbody>
+      </table>
+      <h3>📌 5. 特殊用途關鍵字</h3>
+      <table>
+        <thead><tr><th>關鍵字</th><th>用途</th><th>特性</th></tr></thead>
+        <tbody>
+          <tr><td>async</td><td>非同步方法</td><td>支援非同步程式設計</td></tr>
+          <tr><td>await</td><td>非同步方法中的等待操作</td><td>等待非同步執行完成</td></tr>
+          <tr><td>using</td><td>設定範圍外的釋放資源</td><td>常用於資源的安全管理</td></tr>
+          <tr><td>nameof</td><td>獲取符號名稱</td><td>用於更安全的程式設計</td></tr>
+        </tbody>
+      </table>
+      <h3>📌 6. 錯誤處理關鍵字</h3>
+      <table>
+        <thead><tr><th>關鍵字</th><th>用途</th><th>特性</th></tr></thead>
+        <tbody>
+          <tr><td>try, catch, finally</td><td>處理例外</td><td>提供例外處理邏輯</td></tr>
+          <tr><td>throw</td><td>引發例外</td><td>用於主動引發錯誤</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="api-section"><h3>📌 關鍵字比較的簡單原則</h3>
+      <ul>
+        <li><strong>存取修飾：</strong>確定類別或成員的存取層級。</li>
+        <li><strong>執行邏輯：</strong>決定程式控制流是否需要條件判斷或迴圈。</li>
+        <li><strong>設計特性：</strong>設定成員是否靜態、常數或非同步。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第二節：功能型別 -->
+  <section><h2><span class="arrow">▶</span> 方法的功能型別（回傳型別）</h2>
+    <div class="api-section"><h3>📌 功能型別對照</h3>
+      <table>
+        <thead><tr><th>功能型別</th><th>用途</th><th>特性</th></tr></thead>
+        <tbody>
+          <tr><td>void</td><td>不回傳任何值</td><td>執行動作但無結果回傳</td></tr>
+          <tr><td>int, string 等</td><td>回傳指定型別的值</td><td>提供回傳具體型別的結果</td></tr>
+          <tr><td>Task</td><td>非同步回傳型別</td><td>用於非同步操作，需搭配 await</td></tr>
+          <tr><td>object</td><td>回傳任意型別的物件</td><td>靈活性高，但需注意型別安全</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="api-section"><h3>📌 1. void（不回傳值）</h3>
+      <p>表示方法不會返回任何值，用於執行動作（如顯示訊息、操作資料）而不需回傳結果。</p>
+      <pre><code>class Program
+{
+    static void DisplayMessage()
+    {
+        Console.WriteLine("這是使用 void 的方法，不會有回傳值。");
+    }
+
+    static void Main(string[] args)
+    {
+        DisplayMessage(); // 呼叫 void 方法
+    }
+}</code></pre>
+    </div>
+    <div class="api-section"><h3>📌 2. 回傳值型別（int, string, bool 等）</h3>
+      <p>表示方法會回傳某種型別的值，可為數字、字串、布林值等。</p>
+      <pre><code>class Program
+{
+    static int AddNumbers(int a, int b)
+    {
+        return a + b; // 回傳整數型別
+    }
+
+    static void Main(string[] args)
+    {
+        int result = AddNumbers(5, 3); // 接收回傳值
+        Console.WriteLine("加法結果: " + result);
+    }
+}</code></pre>
+    </div>
+    <div class="api-section"><h3>📌 3. async 與 Task</h3>
+      <p>用於非同步方法，讓方法執行時不阻塞主執行緒；搭配 <code>await</code>，通常回傳 <code>Task</code> 或 <code>Task&lt;T&gt;</code>。</p>
+      <pre><code>using System;
+using System.Threading.Tasks;
+
+class Program
+{
+    static async Task&lt;string&gt; GetMessageAsync()
+    {
+        await Task.Delay(2000); // 模擬非同步等待
+        return "這是非同步方法的回傳訊息";
+    }
+
+    static async Task Main(string[] args)
+    {
+        string message = await GetMessageAsync(); // 用 await 接收回傳值
+        Console.WriteLine(message);
+    }
+}</code></pre>
+    </div>
+    <div class="api-section"><h3>📌 4. object 作為回傳型別</h3>
+      <p>表示方法可回傳任何型別的物件，靈活性高，但需注意型別轉換的安全性。</p>
+      <pre><code>class Program
+{
+    static object GetData()
+    {
+        return 123; // 可以回傳任何型別
+    }
+
+    static void Main(string[] args)
+    {
+        object data = GetData();
+        Console.WriteLine("回傳資料: " + data.ToString());
+    }
+}</code></pre>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body></html>

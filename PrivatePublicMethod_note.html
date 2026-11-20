@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>私有與共用方法 · 工作筆記</title>
+<link rel="stylesheet" href="index.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🔐 私有與共用方法</h1>
+  <p>C# 的私有方法（private）與共用方法（public）主要差在存取範圍：前者只能類別內用，後者可供外部呼叫。</p>
+
+  <!-- 第一節：私有方法，預設展開 -->
+  <section>
+    <h2><span class="arrow">▶</span> 私有方法（Private Method）</h2>
+    <div class="api-section">
+      <h3>📌 特性</h3>
+      <ul>
+        <li><strong>存取範圍：</strong>僅限於同一個類別內，無法被類別外的程式碼直接存取。</li>
+        <li><strong>用途：</strong>通常用來封裝內部邏輯或輔助功能，不希望被外部的程式碼使用。</li>
+        <li><strong>安全性：</strong>提高了程式碼的封裝性，避免外部誤用內部功能。</li>
+      </ul>
+
+      <h3>📌 範例</h3>
+      <pre><code>class MyClass
+{
+    private void PrivateMethod()
+    {
+        Console.WriteLine("這是私有方法，僅能在類別內呼叫。");
+    }
+
+    public void PublicMethod()
+    {
+        PrivateMethod(); // 私有方法可以在此類別內呼叫
+    }
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- 第二節：共用方法 -->
+  <section>
+    <h2><span class="arrow">▶</span> 共用方法（Public Method）</h2>
+    <div class="api-section">
+      <h3>📌 特性</h3>
+      <ul>
+        <li><strong>存取範圍：</strong>可以被所有其他類別的程式碼存取，只要這些程式碼能取得類別的實例。</li>
+        <li><strong>用途：</strong>定義類別向外提供的功能或行為，其他類別可以透過呼叫這些方法來操作類別的物件。</li>
+        <li><strong>靈活性：</strong>增加了與其他物件或類別互動的能力。</li>
+      </ul>
+
+      <h3>📌 範例</h3>
+      <pre><code>class MyClass
+{
+    public void PublicMethod()
+    {
+        Console.WriteLine("這是共用方法，可由外部類別呼叫。");
+    }
+}
+
+// 外部使用範例
+class Program
+{
+    static void Main(string[] args)
+    {
+        MyClass myClass = new MyClass();
+        myClass.PublicMethod(); // 呼叫共用方法
+    }
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- 第三節：總結 -->
+  <section>
+    <h2><span class="arrow">▶</span> 簡單總結</h2>
+    <div class="api-section">
+      <h3>📌 重點比較</h3>
+      <ul>
+        <li><strong>私有方法</strong>適合處理僅供內部使用的邏輯，具有高封裝性。</li>
+        <li><strong>共用方法</strong>則是類別向外界提供的功能介面，具有高存取性。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body>
+</html>

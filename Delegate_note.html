@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>委派 Delegate · 工作筆記</title><link rel="stylesheet" href="index.css"><script defer src="index.js"></script>
+</head><body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">🧩 委派 Delegate</h1>
+  <p>委派是一種「方法簽名的模板」，可把符合簽名的方法當成變數傳遞與呼叫，最常用於 WinForms 跨執行緒安全更新 UI。</p>
+
+  <!-- 第一節：觀念，預設展開 -->
+  <section><h2><span class="arrow">▶</span> 委派是什麼</h2>
+    <div class="api-section"><h3>📌 基本概念</h3>
+      <ul>
+        <li><strong>方法簽名模板：</strong>委派（delegate）定義了一組方法簽名，允許把與其簽名匹配的方法指派給它，是一種封裝方法行為的方式。</li>
+        <li><strong>存儲方法引用：</strong>可在程式中存儲方法的引用，再透過委派實例去呼叫該方法。</li>
+        <li><strong>void 的意義：</strong><code>void</code> 表示此方法沒有返回值，僅執行動作、不回傳結果。</li>
+      </ul>
+    </div>
+    <div class="api-section"><h3>📌 為何用於跨執行緒更新 UI</h3>
+      <p>在 Windows Forms 中，UI 控件只能在「建立它們的執行緒」中更新；若其他執行緒直接更新 UI 控件，會導致例外或錯誤。委派搭配 <code>Invoke</code> 機制，可把方法的執行權限委派回主 UI 執行緒，確保執行緒安全。</p>
+    </div>
+  </section>
+
+  <!-- 第二節：範例一 更新控制項文字 -->
+  <section><h2><span class="arrow">▶</span> 範例一：跨執行緒更新控制項文字</h2>
+    <div class="api-section"><h3>📌 定義與使用</h3>
+      <p>委派 <code>dUpdateControlWithString</code> 指定接受兩個參數的方法：<code>Control control</code>（要操作的 UI 控件，如 TextBox、Label）與 <code>string text</code>（要更新的文字內容）。</p>
+      <pre><code>// 定義委派：接受 Control 與 string、無回傳值
+private delegate void dUpdateControlWithString(Control control, string text);
+
+// 跨執行緒安全更新指定 control 的 Text
+private void updateControlTxtWithString(Control control, string text)
+{
+    if (control.InvokeRequired)            // 當前是否來自非 UI 執行緒？
+    {
+        // 建立委派實例，指向本方法自身
+        var func = new dUpdateControlWithString(updateControlTxtWithString);
+        // 以 UI 執行緒執行，傳入相同參數
+        control.Invoke(func, control, text);
+    }
+    else                                   // 已在 UI 執行緒，直接更新
+    {
+        control.Text = text;
+    }
+}</code></pre>
+      <h3>📌 執行流程說明</h3>
+      <ul>
+        <li><code>InvokeRequired</code> 為 <code>true</code>：當前執行緒非建立控件的執行緒，需用 <code>Invoke</code> 委派回 UI 執行緒。</li>
+        <li><code>Invoke(func, control, text)</code>：以 UI 執行緒執行方法，確保更新安全。</li>
+        <li>為 <code>false</code> 時：直接設定 <code>control.Text</code> 即可。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 第三節：範例二 顯示/隱藏頁籤 -->
+  <section><h2><span class="arrow">▶</span> 範例二：跨執行緒啟用／隱藏頁籤</h2>
+    <div class="api-section"><h3>📌 定義與使用</h3>
+      <p>委派 <code>dUpdateTabPageWithBool</code> 接受 <code>TabPage tabPage</code> 與 <code>bool enable</code>，依布林值決定是否把頁籤加入或移除 TabControl。</p>
+      <pre><code>// 定義委派：接受 TabPage 與 bool、無回傳值
+private delegate void dUpdateTabPageWithBool(TabPage tabPage, bool enable);
+
+// 依 enable 決定將 TabPage 加入或移除 TabControl
+private void enablePage(TabPage page, bool enable)
+{
+    if (page.InvokeRequired)              // 是否需要跨執行緒 Invoke？
+    {
+        var func = new dUpdateTabPageWithBool(enablePage); // 委派指向自身
+        page.Invoke(func, page, enable);  // 委派回 UI 執行緒執行
+    }
+    else
+    {
+        if (enable)                       // 顯示頁面
+        {
+            tabControl.TabPages.Add(page);    // 加入主 TabControl
+            _hiddenPages.Remove(page);        // 從隱藏清單移除
+        }
+        else                              // 隱藏頁面
+        {
+            tabControl.TabPages.Remove(page); // 從主 TabControl 移除
+            _hiddenPages.Add(page);           // 加入隱藏清單記錄
+        }
+    }
+}</code></pre>
+      <h3>📌 重點整理</h3>
+      <ul>
+        <li>兩個範例的共同模式：<em>先判斷 <code>InvokeRequired</code> → 需要時建立委派實例 → 用 <code>Invoke</code> 回主執行緒</em>。</li>
+        <li><code>_hiddenPages</code> 清單用來記錄目前被隱藏的頁面，確保顯示/隱藏狀態一致。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body></html>

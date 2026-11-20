@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>靜態與動態 · 工作筆記</title><link rel="stylesheet" href="index.css"><script defer src="index.js"></script>
+</head><body>
+<div class="topbar"><a href="index.html" class="back-button">🏠 返回主頁</a></div>
+<main class="page">
+  <h1 class="title">⚖️ 靜態與動態</h1>
+  <p>在 C# 中，靜態（Static）與動態（Dynamic）是兩個不同的概念，用來描述類別成員或類型的特性與行為。</p>
+
+  <!-- 第一節：靜態 -->
+  <section><h2><span class="arrow">▶</span> 靜態（Static）</h2>
+    <div class="api-section"><h3>📌 特性</h3>
+      <ul>
+        <li><strong>歸屬：</strong>靜態成員屬於類別本身，而非某個具體的實例（物件）。</li>
+        <li><strong>存取方式：</strong>可直接透過類別名稱存取，無需建立類別的實例。</li>
+        <li><strong>用途：</strong>適合表示全域資料、共用功能，或與特定實例無關的邏輯。</li>
+        <li><strong>限制：</strong>靜態方法無法存取非靜態成員，因為它們沒有類別實例的上下文。</li>
+      </ul>
+      <pre><code>class MyClass
+{
+    public static void StaticMethod()
+    {
+        Console.WriteLine("這是靜態方法，無需實例化類別即可呼叫。");
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        MyClass.StaticMethod(); // 直接用類別名稱存取靜態方法
+    }
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- 第二節：動態 -->
+  <section><h2><span class="arrow">▶</span> 動態（Dynamic）</h2>
+    <div class="api-section"><h3>📌 特性</h3>
+      <ul>
+        <li><strong>時機：</strong>在執行期間決定類型或行為（而非編譯期間）。</li>
+        <li><strong>用途：</strong>提供更高靈活性，允許程式在執行階段操作未知類型（如反射或與動態型別語言互動）。</li>
+        <li><strong>限制：</strong>缺乏編譯期的型別檢查，可能導致執行期錯誤。</li>
+      </ul>
+      <pre><code>class Program
+{
+    static void Main(string[] args)
+    {
+        dynamic dynamicVariable = 5;        // 動態型別，初始為整數
+        Console.WriteLine(dynamicVariable);
+
+        dynamicVariable = "現在是字串";     // 執行期間可更改型別
+        Console.WriteLine(dynamicVariable);
+    }
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- 第三節：對照 -->
+  <section><h2><span class="arrow">▶</span> 簡單區別對照</h2>
+    <div class="api-section"><h3>📌 Static vs Dynamic</h3>
+      <table>
+        <thead><tr><th>靜態（Static）</th><th>動態（Dynamic）</th></tr></thead>
+        <tbody>
+          <tr><td>在編譯期已決定，且與類別本身相關</td><td>在執行期決定型別或行為，提供高靈活性</td></tr>
+          <tr><td>必須透過類別名稱存取，無需實例化</td><td>允許變數的型別在執行期間改變</td></tr>
+          <tr><td>有明確的型別檢查，減少錯誤機率</td><td>缺乏型別檢查，可能導致執行期錯誤</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">工作經驗筆記 · 整理自 D:\Xuan</footer>
+</body></html>
