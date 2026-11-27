@@ -1,0 +1,16 @@
+把兩張巨人守宮照片放進這個資料夾，檔名用下面這兩個，筆記頁就會並排顯示：
+
+  gt_leachianus.jpg       ← 主島 Grande Terre 型（體型大、花色樸素）
+  henkeli_leachianus.jpg  ← 支島/離島 henkeli 型（體型小、花色鮮豔）
+
+照片來源（擇一）：
+  1) 你自己拍的照片（直接改成上面的檔名）。
+  2) 自由授權圖庫（iNaturalist 選 CC 授權、Wikimedia Commons…）。
+     ※ 若用 CC BY 授權的照片，請保留原作者標註。
+
+參考：主島型有一張 CC BY 4.0 可用（作者 Lennart Hudel）
+  原圖： https://upload.wikimedia.org/wikipedia/commons/8/86/Rhacodactylus_leachianus_33611972.jpg
+  資訊頁：https://commons.wikimedia.org/wiki/File:Rhacodactylus_leachianus_33611972.jpg
+  （若用這張，筆記頁上的主島圖說請加註：圖片 Lennart Hudel / CC BY 4.0 / Wikimedia Commons）
+
+放好後，在瀏覽器開 Leachianus_Care_note.html 就會看到主島、支島並排兩張圖。

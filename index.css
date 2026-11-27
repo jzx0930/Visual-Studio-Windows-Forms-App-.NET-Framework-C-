@@ -246,6 +246,9 @@ tr:hover td { background: #101810; }
 
 /* ---------- 圖片 / 教學截圖（點擊放大 lightbox，見 index.js） ---------- */
 figure.shot { margin: 18px 0; }
+/* 兩張圖並排（主島 / 支島對照）；窄螢幕自動上下堆疊 */
+.shot-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 18px 0; }
+.shot-row figure.shot { flex: 1 1 260px; margin: 0; }
 figure.shot img, .note-img {
   max-width: 100%; border: 1px solid var(--bd); border-radius: var(--radius-sm);
   cursor: zoom-in; display: block; background: #000;
